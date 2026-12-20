@@ -50,7 +50,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 .field input[type="color"] { width: 36px; height: 32px; padding: 2px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); cursor: pointer; }
 .val { min-width: 3.2em; font-variant-numeric: tabular-nums; color: var(--fg); font-weight: 500; }
 .field input[type="range"] { width: 110px; }
-.field select { padding: 9px 10px; font-size: 13px; max-width: 170px; }
+.field select { padding: 9px 10px; font-size: 13px; width: 132px; max-width: none; }
 .layout { display: grid; grid-template-columns: minmax(280px, 340px) minmax(0, 1fr); gap: 20px; align-items: start; }
 .side { position: sticky; top: 10px; max-height: calc(100vh - 20px); overflow-y: auto; padding: 2px 9px 12px; display: flex; flex-direction: column; gap: 14px; scrollbar-width: thin; }
 .stage { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
@@ -228,6 +228,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 .ticket.has-photo .ttag { color: #fff; --tx: 62px; }
 .ticket.has-photo.flip .ttag { --tx: calc(100% - 62px); }
 .ticket.has-photo[data-to="rot"] .tagr { height: auto; }
+.ibtns { display: flex; flex-wrap: wrap; gap: 8px; }
 .tgrp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 6px; width: 100%; }
 .tgrp .tgl { grid-column: 1 / -1; }
 .tgrp select { min-width: 0; width: 100%; padding-left: 6px; padding-right: 4px; }
@@ -366,30 +367,26 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   <aside class="side" aria-label="설정">
   <div class="panels">
     <section class="pn">
-      <h2 class="pn-h">이미지</h2>
-      <div class="pn-b">
-        <button class="btn" id="photoBtn" type="button">이미지 올리기</button>
-        <button class="btn" id="cropBtn" type="button" disabled>이미지 자르기</button>
-        <button class="btn" id="delPhotoBtn" type="button" disabled>이미지 삭제</button>
-        <label class="field" for="photoSplit"><input id="photoSplit" type="checkbox"> 공개/비공개 따로 설정</label>
-        <p class="pn-hint" id="photoWhich" hidden></p>
-      </div>
-    </section>
-    <section class="pn">
       <h2 class="pn-h">타이틀·부제목</h2>
       <div class="pn-b">
+        <div class="ngrp">
+          <span class="gl">이미지</span>
+          <label class="field" for="photoSplit"><input id="photoSplit" type="checkbox"> 공개/비공개 따로 설정</label>
+          <p class="pn-hint" id="photoWhich" hidden></p>
+          <div class="ibtns"><button class="btn" id="photoBtn" type="button">이미지 올리기</button>
+          <button class="btn" id="cropBtn" type="button" disabled>이미지 자르기</button>
+          <button class="btn" id="delPhotoBtn" type="button" disabled>이미지 삭제</button></div>
+          <label class="field" for="side">이미지 위치 <select id="side"><option value="right">오른쪽</option><option value="left">왼쪽</option></select></label>
+        </div>
+        <div class="dsep"></div>
         <label class="field" for="tgShow"><input id="tgShow" type="checkbox" checked> 타이틀 표시</label>
         <label class="field" for="tg2Show"><input id="tg2Show" type="checkbox"> 부제목 표시</label>
         <label class="field" for="scrOn"><input id="scrOn" type="checkbox" checked> 그라데이션</label>
         <label class="field" for="scrColor">그라데이션 색 <input id="scrColor" type="color" value="#000000"></label>
-        <span class="field tgrp"><span class="tgl">이미지 없을 때</span>
-          <select id="tnO" aria-label="이미지 없을 때 방향"><option value="rot">90도 눕힘</option><option value="up">바르게</option></select>
-          <select id="tnP" aria-label="이미지 없을 때 위치"><option value="top">상단</option><option value="mid">중앙</option><option value="bot">하단</option></select>
-          <select id="tnA" aria-label="이미지 없을 때 정렬"><option value="c">가운데</option><option value="l">왼쪽</option><option value="r">오른쪽</option></select></span>
-        <span class="field tgrp"><span class="tgl">이미지 있을 때</span>
-          <select id="tpO" aria-label="이미지 있을 때 방향"><option value="rot">90도 눕힘</option><option value="up">바르게</option></select>
-          <select id="tpP" aria-label="이미지 있을 때 위치"><option value="top">상단</option><option value="mid">중앙</option><option value="bot">하단</option></select>
-          <select id="tpA" aria-label="이미지 있을 때 정렬"><option value="c">가운데</option><option value="l">왼쪽</option><option value="r">오른쪽</option></select></span>
+        <span class="field tgrp"><span class="tgl">타이틀 위치</span>
+          <select id="tnO" aria-label="타이틀 방향"><option value="rot">90도 눕힘</option><option value="up">바르게</option></select>
+          <select id="tnP" aria-label="타이틀 위치"><option value="top">상단</option><option value="mid">중앙</option><option value="bot">하단</option></select>
+          <select id="tnA" aria-label="타이틀 정렬"><option value="c">가운데</option><option value="l">왼쪽</option><option value="r">오른쪽</option></select></span>
         <div class="frow"><span class="fl">글자</span><select id="tgFont" aria-label="타이틀 글꼴"></select><input id="tagSize" type="range" min="8" max="36" step="1" value="21" aria-label="타이틀 크기"><output class="val" id="tagSizeV">21pt</output></div>
       </div>
     </section>
@@ -451,7 +448,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
         </div>
         <div class="crow">
           <label class="field" for="svTarget">색 저장 <select id="svTarget"><option value="hero">배경 · 티켓</option><option value="stub">배경 · 타이틀</option><option value="pn">배경 · 본문</option><option value="bg">배경 · 전체</option><option value="name">글자 · 이름</option><option value="t">글자 · 티켓</option><option value="title">글자 · 타이틀</option><option value="say">글자 · 한마디</option><option value="ink">글자 · 본문</option></select></label>
-          <button class="btn mini" id="svAdd" type="button">지금 색 저장</button>
+          <button class="btn mini" id="svAdd" type="button">저장</button>
           <span class="sw" id="sw" aria-label="저장한 색"></span>
         </div>
       </div>
@@ -460,7 +457,6 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
       <h2 class="pn-h">꾸미기</h2>
       <div class="pn-b">
         <h3 class="dgh">티켓 모양</h3>
-        <label class="field" for="side">이미지 위치 <select id="side"><option value="right">오른쪽</option><option value="left">왼쪽</option></select></label>
         <label class="field" for="edgeStyle">가장자리 <select id="edgeStyle"><option value="dot">동그라미</option><option value="zig">지그재그</option><option value="none">직선</option></select></label>
         <label class="field" for="perfStyle">절취선 <select id="perfStyle"><option value="dot">동그라미</option><option value="solid">실선</option><option value="dash">파선</option></select></label>
         <div class="dsep"></div>
@@ -799,7 +795,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     ticket.setAttribute("data-ta", ph ? tagCfg.phA : tagCfg.noA);
     ticket.classList.toggle("no-tag1", !tagCfg.show1); ticket.classList.toggle("no-tag2", !tagCfg.show2);
     $("tgShow").checked = tagCfg.show1; $("tg2Show").checked = tagCfg.show2;
-    $("tnO").value = tagCfg.noO; $("tnP").value = tagCfg.noP; $("tpO").value = tagCfg.phO; $("tpP").value = tagCfg.phP; $("tnA").value = tagCfg.noA; $("tpA").value = tagCfg.phA;
+    $("tnO").value = tagCfg.noO; $("tnP").value = tagCfg.noP; $("tnA").value = tagCfg.noA;
   }
   function setVarFont(cssVar, sel, n) {
     var f = fontByName(n);
@@ -814,8 +810,8 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   function setSecFont(n) { if (!n) { card.style.removeProperty("--secf"); $("secFont").value = ""; return; } setVarFont("--secf", $("secFont"), n); }
   $("secFont").addEventListener("change", function () { setSecFont($("secFont").value); queueSave(); setTimeout(layout, 400); });
   function setSayFont(n) { setVarFont("--fsay", $("sayFont"), n); }
-  [["tnO", "noO"], ["tnP", "noP"], ["tnA", "noA"], ["tpO", "phO"], ["tpP", "phP"], ["tpA", "phA"]].forEach(function (x) {
-    $(x[0]).addEventListener("change", function () { tagCfg[x[1]] = $(x[0]).value; applyTag(); layout(); queueSave(); });
+  [["tnO", "noO", "phO"], ["tnP", "noP", "phP"], ["tnA", "noA", "phA"]].forEach(function (x) {
+    $(x[0]).addEventListener("change", function () { tagCfg[x[1]] = tagCfg[x[2]] = $(x[0]).value; applyTag(); layout(); queueSave(); });
   });
   $("tgShow").addEventListener("change", function () { tagCfg.show1 = $("tgShow").checked; applyTag(); layout(); queueSave(); });
   $("tg2Show").addEventListener("change", function () { tagCfg.show2 = $("tg2Show").checked; applyTag(); layout(); queueSave(); });
@@ -1014,6 +1010,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     tagCfg.noO = oldTag ? "up" : pickOr(s.tagNoO, ["rot", "up"], "up"); tagCfg.noP = oldTag ? "top" : pickOr(s.tagNoP, ["top", "mid", "bot"], "top");
     tagCfg.phO = oldTag ? "up" : pickOr(s.tagPhO, ["rot", "up"], "up"); tagCfg.phP = oldTag ? "top" : pickOr(s.tagPhP, ["top", "mid", "bot"], "top");
     tagCfg.noA = pickOr(s.tagNoA, ["c", "l", "r"], "c"); tagCfg.phA = pickOr(s.tagPhA, ["c", "l", "r"], "c");
+    tagCfg.phO = tagCfg.noO; tagCfg.phP = tagCfg.noP; tagCfg.phA = tagCfg.noA; /* one position for both cases */
     tagCfg.show1 = oldTag ? true : !!s.tagShow;
     tagCfg.show2 = s.tag2Show != null ? !!s.tag2Show : false;
     setTagFont(s.tagFont || s.disp || DEF.disp);
