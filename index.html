@@ -550,6 +550,59 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
 (function () {
+  /* state storage: IndexedDB (far larger than localStorage), read into memory at start so the rest of the code can stay synchronous */
+  var ST = "kv", mem = {}, db = null, ls = false, onErr = null;
+  function lsOk() { try { var x = "__t" + Date.now(); localStorage.setItem(x, "1"); localStorage.removeItem(x); return true; } catch (e) { return false; } }
+  var store = {
+    get: function (k) { if (ls) { try { return localStorage.getItem(k); } catch (e) { return null; } } return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+    set: function (k, v) {
+      v = String(v);
+      if (ls) { localStorage.setItem(k, v); return; }
+      mem[k] = v;
+      try { var tx = db.transaction(ST, "readwrite"); tx.objectStore(ST).put(v, k); tx.onabort = tx.onerror = function () { if (onErr) onErr(); }; } catch (e) { throw e; }
+    },
+    remove: function (k) {
+      if (ls) { try { localStorage.removeItem(k); } catch (e) {} return; }
+      delete mem[k];
+      try { var tx = db.transaction(ST, "readwrite"); tx.objectStore(ST).delete(k); } catch (e) {}
+    },
+    init: function (prefix, cb) {
+      var done = false;
+      function go() { if (done) return; done = true; cb(); }
+      function fallback() { ls = true; db = null; go(); }
+      if (!window.indexedDB) { fallback(); return; }
+      var timer = setTimeout(fallback, 4000);
+      try {
+        var rq = indexedDB.open("profile-card-db", 1);
+        rq.onupgradeneeded = function () { rq.result.createObjectStore(ST); };
+        rq.onerror = rq.onblocked = function () { clearTimeout(timer); fallback(); };
+        rq.onsuccess = function () {
+          if (done) return;
+          db = rq.result;
+          var cur;
+          try { cur = db.transaction(ST, "readonly").objectStore(ST).openCursor(); } catch (e) { clearTimeout(timer); fallback(); return; }
+          cur.onerror = function () { clearTimeout(timer); fallback(); };
+          cur.onsuccess = function () {
+            var c = cur.result;
+            if (c) { mem[c.key] = c.value; c.continue(); return; }
+            /* one-time move of older localStorage saves into IndexedDB */
+            try {
+              var mv = [], i, k;
+              for (i = 0; i < localStorage.length; i++) { k = localStorage.key(i); if (k && k.indexOf(prefix) === 0 && !Object.prototype.hasOwnProperty.call(mem, k)) mv.push(k); }
+              if (mv.length) {
+                var tx = db.transaction(ST, "readwrite"), os = tx.objectStore(ST);
+                mv.forEach(function (key) { mem[key] = localStorage.getItem(key); os.put(mem[key], key); });
+                tx.oncomplete = function () { mv.forEach(function (key) { try { localStorage.removeItem(key); } catch (e) {} }); };
+              }
+            } catch (e) {}
+            clearTimeout(timer); go();
+          };
+        };
+      } catch (e) { clearTimeout(timer); fallback(); }
+    },
+    onError: function (fn) { onErr = fn; }
+  };
+  function boot() {
   var KEY = "profile-card-v10";
   var FONTGROUPS = [
     { c: "명조체", f: [{ n: "Noto Serif KR", w: "400;600;700", g: "serif" }, { n: "Nanum Myeongjo", w: "400;700", g: "serif" }, { n: "Gowun Batang", w: "400;700", g: "serif" }, { n: "Hahmlet", w: "400;700", g: "serif" }, { n: "Song Myung", w: "400", g: "serif" }, { n: "Diphylleia", w: "400", g: "serif" }] },
@@ -1152,6 +1205,12 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
       $("stkSizeO").textContent = Math.round(el._d.w) + "px"; $("stkRotO").textContent = Math.round(el._d.r) + "도";
     }
   }
+  /* PNG only when the picture really has transparency; otherwise JPEG, which is several times smaller in storage */
+  function encodeImg(c, q) {
+    var alpha = false;
+    try { var d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; for (var i = 3; i < d.length; i += 16) { if (d[i] < 250) { alpha = true; break; } } } catch (e) { alpha = true; }
+    return alpha ? c.toDataURL("image/png") : c.toDataURL("image/jpeg", q || 0.85);
+  }
   function addStkFile(file) {
     var url = URL.createObjectURL(file), img = new Image();
     img.onload = function () {
@@ -1160,8 +1219,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
       c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
       c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
       URL.revokeObjectURL(url);
-      var jpg = file.type === "image/jpeg";
-      var src = c.toDataURL(jpg ? "image/jpeg" : "image/png", 0.88);
+      var src = encodeImg(c, 0.85);
       var w = 140, h = w * c.height / c.width;
       var el = makeStk({ src: src, x: (1100 - w) / 2, y: Math.max(40, (card.offsetHeight - h) / 2), w: w, r: 0, p: 1 });
       card.appendChild(el); selectStk(el); queueSave();
@@ -1210,19 +1268,19 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
       var s = readState();
-      try { localStorage.setItem(KEY, JSON.stringify(s)); }
+      try { store.set(KEY, JSON.stringify(s)); }
       catch (e) {
         var tries = [function () { s.origPriv = null; s.origPub = null; }, function () { s.photoPub = ""; }, function () { s.photo = ""; s.photoPub = ""; }, function () { s.stickers = []; }];
         for (var q = 0; q < tries.length; q++) {
           tries[q]();
-          try { localStorage.setItem(KEY, JSON.stringify(s)); break; } catch (e2) {}
+          try { store.set(KEY, JSON.stringify(s)); break; } catch (e2) {}
         }
       }
     }, 400);
   }
   function loadState() {
     var s = null;
-    try { s = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+    try { s = JSON.parse(store.get(KEY) || "null"); } catch (e) {}
     applyState(s && typeof s === "object" && s.f ? s : BLANK);
   }
 
@@ -1694,7 +1752,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
       c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
       c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
       URL.revokeObjectURL(url);
-      var du = c.toDataURL(file.type === "image/jpeg" ? "image/jpeg" : "image/png", 0.88);
+      var du = encodeImg(c, 0.85);
       var small = new Image();
       small.onload = function () { openCrop(small, du); };
       small.src = du;
@@ -1726,11 +1784,11 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   /* work slots: up to five cards kept side by side; the active one lives in KEY, the others in KEY-s<n> */
   (function () {
     var MAX = 5, tabsEl = $("tabs"), act = 0, count = 1;
-    try { act = parseInt(localStorage.getItem(KEY + "-act"), 10); } catch (e) {}
-    try { count = parseInt(localStorage.getItem(KEY + "-n"), 10); } catch (e) {}
+    try { act = parseInt(store.get(KEY + "-act"), 10); } catch (e) {}
+    try { count = parseInt(store.get(KEY + "-n"), 10); } catch (e) {}
     if (!(count >= 1 && count <= MAX)) {
       count = 1;
-      for (var q = 0; q < MAX; q++) { try { if (localStorage.getItem(KEY + "-s" + q)) count = q + 1; } catch (e) {} }
+      for (var q = 0; q < MAX; q++) { try { if (store.get(KEY + "-s" + q)) count = q + 1; } catch (e) {} }
     }
     if (!(act >= 0 && act < MAX)) act = 0;
     if (act >= count) count = act + 1;
@@ -1756,31 +1814,31 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
       var all = [], i, raw;
       for (i = 0; i < count; i++) {
         if (i === act) { all.push(readState()); continue; }
-        raw = null; try { raw = JSON.parse(localStorage.getItem(KEY + "-s" + i) || "null"); } catch (e) {}
+        raw = null; try { raw = JSON.parse(store.get(KEY + "-s" + i) || "null"); } catch (e) {}
         all.push(raw && typeof raw === "object" && raw.f ? raw : JSON.parse(JSON.stringify(SLOT_BLANK)));
       }
       return all;
     }
     function persist(all) {
       try {
-        for (var i = 0; i < all.length; i++) localStorage.setItem(KEY + "-s" + i, JSON.stringify(all[i]));
-        for (var k = all.length; k < MAX; k++) localStorage.removeItem(KEY + "-s" + k);
-        localStorage.setItem(KEY + "-n", String(all.length)); localStorage.setItem(KEY + "-act", String(act));
+        for (var i = 0; i < all.length; i++) { if (i === act) store.remove(KEY + "-s" + i); else store.set(KEY + "-s" + i, JSON.stringify(all[i])); }
+        for (var k = all.length; k < MAX; k++) store.remove(KEY + "-s" + k);
+        store.set(KEY + "-n", String(all.length)); store.set(KEY + "-act", String(act));
         return true;
       } catch (e) { return false; }
     }
     function go(j) {
       if (j === act) return true;
       var s;
-      try { s = readState(); localStorage.setItem(KEY + "-s" + act, JSON.stringify(s)); }
+      try { s = readState(); store.set(KEY + "-s" + act, JSON.stringify(s)); }
       catch (e) { setStatus("저장 공간이 부족해서 칸을 바꾸지 못했습니다. 큰 이미지를 줄이거나 세이브 파일로 저장해 주십시오."); return false; }
       var raw = null;
-      try { raw = JSON.parse(localStorage.getItem(KEY + "-s" + j) || "null"); } catch (e) {}
+      try { raw = JSON.parse(store.get(KEY + "-s" + j) || "null"); } catch (e) {}
       var next = raw && typeof raw === "object" && raw.f ? raw : JSON.parse(JSON.stringify(SLOT_BLANK));
       next.en1 = 1; next.en2 = 1;
       act = j;
-      try { localStorage.setItem(KEY + "-act", String(j)); } catch (e) {}
-      applyState(next); try { localStorage.setItem(KEY, JSON.stringify(readState())); } catch (e) {} queueSave(); paint();
+      try { store.set(KEY + "-act", String(j)); } catch (e) {}
+      applyState(next); try { store.set(KEY, JSON.stringify(readState())); store.remove(KEY + "-s" + j); } catch (e) {} queueSave(); paint();
       setStatus("No." + (j + 1) + " 칸으로 바꿨습니다.");
       return true;
     }
@@ -1802,7 +1860,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
       if (!persist(all)) { setStatus("저장 공간 문제로 칸을 삭제하지 못했습니다."); return; }
       if (wasAct) {
         var next = all[act]; next.en1 = 1; next.en2 = 1;
-        applyState(next); try { localStorage.setItem(KEY, JSON.stringify(readState())); } catch (e) {} queueSave();
+        applyState(next); try { store.set(KEY, JSON.stringify(readState())); } catch (e) {} queueSave();
       }
       paint(); setStatus("No." + (gone + 1) + " 칸을 삭제했습니다.");
     }
@@ -1880,8 +1938,8 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
       if (b.id === "tabAdd") {
         if (count >= MAX) return;
         count++;
-        try { localStorage.setItem(KEY + "-n", String(count)); } catch (e2) {}
-        if (!go(count - 1)) { count--; try { localStorage.setItem(KEY + "-n", String(count)); } catch (e3) {} paint(); }
+        try { store.set(KEY + "-n", String(count)); } catch (e2) {}
+        if (!go(count - 1)) { count--; try { store.set(KEY + "-n", String(count)); } catch (e3) {} paint(); }
         return;
       }
       go(+b.getAttribute("data-slot"));
@@ -1970,6 +2028,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     }).then(function () { busy = false; });
   });
 
+  store.onError(function () { setStatus("브라우저 저장에 문제가 생겼습니다. 세이브 파일로 따로 저장해 두십시오."); });
   loadState();
   layout();
   var roRaf = 0;
@@ -1980,6 +2039,8 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   }).observe(fit);
   window.addEventListener("resize", layout);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+  }
+  store.init("profile-card-v10", boot);
 })();
 </script>
 
