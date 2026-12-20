@@ -62,6 +62,13 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 .side .frow input[type="range"] { grid-column: 2; width: 100%; }
 .side .frow .val { grid-column: 3; }
 .side .pn-b { padding: 14px 16px 16px; }
+.side .frow { padding: 11px 0; border-top: 1px dashed var(--line); }
+.side .frow:first-child { padding-top: 0; border-top: 0; }
+.side .frow:last-child { padding-bottom: 0; }
+.side .frow .fl { font-weight: 700; font-size: 13px; align-self: start; padding-top: 9px; }
+.side .frow .fnote { grid-column: 2 / -1; font-size: 12.5px; color: var(--muted); padding: 9px 2px; }
+.sayw[data-off] { display: none; }
+.side .pn-b .frow { width: 100%; }
 @media (max-width: 960px) { .layout { grid-template-columns: minmax(0, 1fr); } .side { position: static; max-height: none; overflow: visible; padding: 0 9px; } }
 .panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .pn { position: relative; min-width: 0; background: var(--surface); border: 1px solid var(--line); }
@@ -98,8 +105,8 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 
 .fit { width: 100%; overflow: hidden; }
 .card {
-  --hero: #6b7076; --onhero: #ffffff; --tline: rgba(255, 255, 255, 0.38);
-  --ink: #1c2a32; --mute: #5d6c76; --paper: #eef0f2; --panel: #f5f6f8; --label: #5a7186;
+  --hero: #343434; --onhero: #f4f4f4; --tline: rgba(244, 244, 244, 0.38);
+  --ink: #343434; --mute: #4d4d4d; --paper: #f4f4f4; --panel: #fafafa; --label: #5a7186;
   --disp: "Noto Serif KR", serif; --body: "Noto Sans KR", sans-serif; --fs: 1; --ns: 44pt; --ts: 21pt; --ss: 13pt;
   width: 1100px; background: var(--paper); color: var(--ink); padding: 40px 71px 84px;
   transform-origin: top left; font-family: var(--body); position: relative;
@@ -256,29 +263,29 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 .nt-t { font-family: var(--disp); font-weight: 600; font-size: calc(14px * var(--fs)); color: var(--ink); }
 .nt-b { color: var(--mute); font-size: calc(13px * var(--fs)); line-height: 1.75; white-space: pre-wrap; margin-top: 2px; }
 .add { margin-top: 10px; font: 500 12px/1 var(--body); color: var(--hero); background: transparent; border: 1px dashed var(--hero); border-radius: 6px; padding: 8px 12px; cursor: pointer; }
-.ctl {
-  position: absolute; right: 0; top: -11px; z-index: 4; display: flex; gap: 2px; align-items: center;
-  background: #fff; border: 1px solid #cfd8de; border-radius: 6px; padding: 2px; opacity: 0;
-  transform: scale(var(--inv, 1)); transform-origin: 100% 0;
-}
-.item:hover > .ctl, .item:focus-within > .ctl, .item.drag > .ctl { opacity: 1; }
-@media (hover: none), (pointer: coarse) { .ctl { opacity: 1; } .ctl button { height: 30px; min-width: 30px; font-size: 13px; } }
-.ctl button { font: 500 11px/1 var(--body); height: 22px; min-width: 22px; padding: 0 6px; border: 0; border-radius: 4px; background: transparent; color: #4b5b66; cursor: pointer; }
-.ctl .grip { cursor: grab; touch-action: none; letter-spacing: -2px; }
-.ctl .vis[aria-pressed="false"] { background: #3a4750; color: #fff; }
 .badge { display: none; position: absolute; right: 0; top: 4px; font: 500 11px/1 var(--body); padding: 4px 8px; border-radius: 999px; background: var(--hero); color: var(--onhero); }
 .card[data-view="private"] .item[data-p="0"] > .badge { display: block; }
 .panel { margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 26px; align-items: stretch; }
 .panel > .sec { margin: 0; display: flex; flex-direction: column; }
 .panel > .sec[data-w="f"] { grid-column: 1 / -1; }
 .sec > .tk-b { flex: 1; }
-.ctl .wid { font-weight: 700; }
+.card { display: flex; flex-direction: column; gap: 18px; }
+.card > .blk { margin-top: 0; }
+.card > .top { margin-bottom: -8px; }
+.card > .top, .card > .addrow { order: 0; }
+.blk.drag { opacity: 0.6; }
+.holding { outline: 2px solid rgba(70, 130, 230, 0.75); outline-offset: -2px; }
+.item.drag, .blk.drag { opacity: 0.6; }
+.card, .card * { -webkit-touch-callout: none; }
+#ctxm { position: fixed; z-index: 100; min-width: 150px; background: #fff; color: #222; border: 1px solid #cfd8de; border-radius: 8px; padding: 4px; box-shadow: 0 6px 20px rgba(0,0,0,0.22); font: 500 13px/1 var(--body, sans-serif); }
+#ctxm button { display: block; width: 100%; text-align: left; border: 0; background: transparent; padding: 10px 12px; border-radius: 5px; font: inherit; color: inherit; cursor: pointer; }
+#ctxm button:hover, #ctxm button:focus-visible { background: #eef1f3; }
+#ctxm button.dl { color: #b3261e; }
 .addrow { position: absolute; left: 71px; bottom: 26px; display: flex; flex-wrap: wrap; gap: 8px; }
 .addrow .add { margin-top: 0; }
-.sec > .ctl { top: -12px; right: 10px; }
 .sec > .addn { position: absolute; top: 9px; left: 120px; margin: 0; z-index: 3; padding: 6px 10px; color: var(--onhero); border-color: var(--tline); }
 .sec .sec-h { padding-right: 170px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sec > .badge { top: 12px; right: 130px; background: var(--onhero); color: var(--hero); }
+.sec > .badge { top: 13px; right: 26px; background: var(--onhero); color: var(--hero); }
 .card[data-view="private"] .nrow[data-p="0"], .card[data-view="private"] .trow[data-p="0"] { padding-right: 64px; }
 .card[data-view="public"] .item[data-p="0"] { display: none; }
 .card[data-view="public"] .sec.empty { display: none; }
@@ -319,7 +326,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
         <button class="btn" id="photoBtn" type="button">이미지 올리기</button>
         <button class="btn" id="cropBtn" type="button" disabled>이미지 자르기</button>
         <button class="btn" id="delPhotoBtn" type="button" disabled>이미지 삭제</button>
-        <label class="field" for="photoSplit"><input id="photoSplit" type="checkbox"> 공개/비공개 이미지 따로 설정</label>
+        <label class="field" for="photoSplit"><input id="photoSplit" type="checkbox"> 공개/비공개 따로 설정</label>
         <p class="pn-hint" id="photoWhich" hidden></p>
       </div>
     </section>
@@ -338,39 +345,54 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
           <select id="tpO" aria-label="이미지 있을 때 방향"><option value="rot">90도 눕힘</option><option value="up">바르게</option></select>
           <select id="tpP" aria-label="이미지 있을 때 위치"><option value="top">상단</option><option value="mid">중앙</option><option value="bot">하단</option></select>
           <select id="tpA" aria-label="이미지 있을 때 정렬"><option value="c">가운데</option><option value="l">왼쪽</option><option value="r">오른쪽</option></select></span>
+        <div class="frow"><span class="fl">글자</span><select id="tgFont" aria-label="작품명 글꼴"></select><input id="tagSize" type="range" min="8" max="36" step="1" value="21" aria-label="작품명 크기"><output class="val" id="tagSizeV">21pt</output></div>
       </div>
     </section>
-    <section class="pn wide">
-      <h2 class="pn-h">글자</h2>
-      <div class="pn-b rows">
-        <div class="frow"><span class="fl">이름</span><select id="dispFont" aria-label="이름 글꼴"></select><input id="nameSize" type="range" min="18" max="68" step="1" value="44" aria-label="이름 크기"><output class="val" id="nameSizeV">44pt</output></div>
-        <div class="frow"><span class="fl">작품명</span><select id="tgFont" aria-label="작품명 글꼴"></select><input id="tagSize" type="range" min="8" max="36" step="1" value="21" aria-label="작품명 크기"><output class="val" id="tagSizeV">21pt</output></div>
-        <div class="frow"><span class="fl">한마디</span><select id="sayFont" aria-label="한마디 글꼴"></select><input id="saySize" type="range" min="8" max="30" step="1" value="15" aria-label="한마디 크기"><output class="val" id="saySizeV">13pt</output></div>
-        <div class="frow"><span class="fl">칸 제목</span><input id="secSize" type="range" min="8" max="30" step="1" value="14" aria-label="칸 제목 크기"><output class="val" id="secSizeV">14pt</output></div>
-        <div class="frow"><span class="fl">본문</span><select id="bodyFont" aria-label="본문 글꼴"></select><input id="textSize" type="range" min="8" max="20" step="1" value="13" aria-label="본문 크기"><output class="val" id="textSizeV">11pt</output></div>
+    <section class="pn">
+      <h2 class="pn-h">이름</h2>
+      <div class="pn-b">
+        <label class="field" for="txSplitNm"><input id="txSplitNm" type="checkbox"> 공개/비공개 따로 설정</label>
+        <p class="pn-hint" id="txWhichNm" hidden></p>
+        <div class="frow"><span class="fl">글자</span><select id="dispFont" aria-label="이름 글꼴"></select><input id="nameSize" type="range" min="18" max="68" step="1" value="44" aria-label="이름 크기"><output class="val" id="nameSizeV">44pt</output></div>
+      </div>
+    </section>
+    <section class="pn">
+      <h2 class="pn-h">한마디</h2>
+      <div class="pn-b">
+        <label class="field" for="sayOn"><input id="sayOn" type="checkbox" checked> 한마디 칸 표시</label>
+        <label class="field" for="txSplitSy"><input id="txSplitSy" type="checkbox"> 공개/비공개 따로 설정</label>
+        <p class="pn-hint" id="txWhichSy" hidden></p>
+        <div class="frow"><span class="fl">글자</span><select id="sayFont" aria-label="한마디 글꼴"></select><input id="saySize" type="range" min="8" max="30" step="1" value="15" aria-label="한마디 크기"><output class="val" id="saySizeV">13pt</output></div>
+      </div>
+    </section>
+    <section class="pn">
+      <h2 class="pn-h">본문</h2>
+      <div class="pn-b">
+        <div class="frow"><span class="fl">글자</span><select id="bodyFont" aria-label="본문 글꼴"></select><input id="textSize" type="range" min="8" max="20" step="1" value="13" aria-label="본문 크기"><output class="val" id="textSizeV">11pt</output></div>
+        <div class="frow"><span class="fl">칸 제목</span><span class="fnote">본문 글꼴과 같음</span><input id="secSize" type="range" min="8" max="30" step="1" value="14" aria-label="칸 제목 크기"><output class="val" id="secSizeV">14pt</output></div>
       </div>
     </section>
     <section class="pn wide">
       <h2 class="pn-h">색상</h2>
       <div class="pn-b rows">
+        <div class="crow">
+          <label class="field" for="colSplit"><input id="colSplit" type="checkbox"> 공개/비공개 따로 설정</label>
+          <p class="pn-hint" id="colWhich" hidden></p>
+        </div>
         <div class="crow cgrid">
-          <span class="cc"><label class="field" for="heroColor">티켓색 <input id="heroColor" type="color" value="#6b7076"></label></span>
-          <span class="cc"><label class="field" for="pnColor">칸 배경색 <input id="pnColor" type="color" value="#f5f6f8"></label><button class="btn mini" id="pnAuto" type="button">자동</button></span>
-          <span class="cc"><label class="field" for="bgColor">배경색 <input id="bgColor" type="color" value="#eef0f2"></label><button class="btn mini" id="bgAuto" type="button">자동</button></span>
+          <span class="cc"><label class="field" for="heroColor">티켓색 <input id="heroColor" type="color" value="#343434"></label></span>
+          <span class="cc"><label class="field" for="pnColor">칸 배경색 <input id="pnColor" type="color" value="#fafafa"></label><button class="btn mini" id="pnAuto" type="button">자동</button></span>
+          <span class="cc"><label class="field" for="bgColor">배경색 <input id="bgColor" type="color" value="#f4f4f4"></label><button class="btn mini" id="bgAuto" type="button">자동</button></span>
         </div>
         <div class="crow cgrid">
           <span class="cc"><label class="field" for="nameColor">이름글자색 <input id="nameColor" type="color" value="#ffffff"></label><button class="btn mini" id="nameAuto" type="button">자동</button></span>
           <span class="cc"><label class="field" for="tColor">티켓글자색 <input id="tColor" type="color" value="#ffffff"></label><button class="btn mini" id="tAuto" type="button">자동</button></span>
-          <span class="cc"><label class="field" for="inkColor">본문글자색 <input id="inkColor" type="color" value="#1c2a32"></label><button class="btn mini" id="inkAuto" type="button">자동</button></span>
+          <span class="cc"><label class="field" for="inkColor">본문글자색 <input id="inkColor" type="color" value="#343434"></label><button class="btn mini" id="inkAuto" type="button">자동</button></span>
         </div>
         <div class="crow">
           <label class="field" for="svTarget">색 저장 <select id="svTarget"><option value="hero">티켓색</option><option value="pn">칸 배경색</option><option value="bg">배경색</option><option value="name">이름 글자 색</option><option value="t">티켓 글자 색</option><option value="ink">본문 글자 색</option></select></label>
           <button class="btn mini" id="svAdd" type="button">지금 색 저장</button>
           <span class="sw" id="sw" aria-label="저장한 색"></span>
-        </div>
-        <div class="crow">
-          <label class="field" for="colSplit"><input id="colSplit" type="checkbox"> 공개/비공개 색상 따로 설정</label>
-          <p class="pn-hint" id="colWhich" hidden></p>
         </div>
       </div>
     </section>
@@ -387,15 +409,14 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
         <label class="field" for="dcAdmit"><input id="dcAdmit" type="checkbox"> 문구 도장</label>
         <label class="field" for="dcBand"><input id="dcBand" type="checkbox"> 가장자리 줄무늬</label>
         <label class="field" for="dcPos">일련번호·문구 위치 <select id="dcPos"><option value="bot">하단</option><option value="top">상단</option></select></label>
-        <p class="pn-hint">일련번호와 문구는 카드에서 눌러 고쳐 쓸 수 있어요.</p>
+        <p class="pn-hint">일련번호와 문구는 카드에서 눌러 고쳐 쓸 수 있습니다.</p>
         <div class="dsep"></div>
         <h3 class="dgh">스티커</h3>
         <button class="btn" id="stkAdd" type="button">스티커 추가</button>
-        <button class="btn" id="stkVis" type="button" disabled>비공개용에만 표시</button>
-        <button class="btn" id="stkDel" type="button" disabled>삭제</button>
+        <button class="btn" id="stkDel" type="button" disabled>일괄 삭제</button>
         <label class="sk-row"><span>크기</span><input id="stkSize" type="range" min="30" max="700" step="1" value="140" disabled><output id="stkSizeO">140px</output></label>
         <label class="sk-row"><span>회전</span><input id="stkRot" type="range" min="-180" max="180" step="1" value="0" disabled><output id="stkRotO">0도</output></label>
-        <p class="pn-hint" id="stkHint">투명 배경 PNG를 쓰면 도장처럼 올릴 수 있어요. 카드 위의 스티커를 끌어서 옮기고, 눌러서 선택하면 크기와 회전을 조절할 수 있어요.</p>
+        <p class="pn-hint" id="stkHint">투명 배경 PNG를 쓰면 도장처럼 올릴 수 있습니다. 카드 위의 스티커를 끌어서 옮기고, 눌러서 선택하면 크기와 회전을 조절할 수 있습니다. 스티커를 우클릭(모바일은 꾹 누르기)하면 공개/비공개 전환과 삭제를 할 수 있습니다.</p>
         <input class="hidden-input" id="stkInput" type="file" accept="image/*" tabindex="-1" aria-label="스티커 이미지 선택">
       </div>
     </section>
@@ -409,7 +430,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   <div class="fit" id="fit">
     <div class="card" id="card" data-view="public">
       <div class="top"><span class="vl hero-bg" id="vl">공개용</span></div>
-      <div class="ticket hero-bg" id="ticket">
+      <div class="ticket hero-bg blk" id="ticket" data-blk="ticket">
         <div class="decor" id="decor"></div>
         <div class="tband" hidden></div>
         <div class="tmain">
@@ -432,10 +453,10 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
           </div>
         </div>
       </div>
-      <div class="sayw hero-bg">
+      <div class="sayw hero-bg blk" data-blk="sayw">
         <div class="say" contenteditable="true" data-k="say" data-ph="한 마디">“한 마디”</div>
       </div>
-      <div class="panel" id="plist">
+      <div class="panel blk" id="plist" data-blk="panel">
       </div>
       <div class="addrow" data-html2canvas-ignore>
           <button class="add" id="addSec" type="button">+ 섹션 추가</button>
@@ -445,7 +466,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   </div>
 
   <div class="preview" id="preview">
-    <p class="hint">만들어진 이미지예요. 저장 창이 뜨지 않으면 이미지를 길게 누르거나 우클릭해서 저장하세요.</p>
+    <p class="hint">만들어진 이미지입니다. 저장 창이 뜨지 않으면 이미지를 길게 누르거나 우클릭해서 저장하십시오.</p>
     <img id="previewImg" alt="만들어진 프로필 카드">
   </div>
   </div>
@@ -455,8 +476,8 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
   <div class="dlg">
     <h2 id="modalTitle">이미지 자르기</h2>
-    <p class="hint">티켓 이미지 칸과 같은 비율이에요. 끌어서 위치를 맞추세요. 확대 바를 왼쪽으로 줄이면 여백이 생기고, 그 부분은 티켓 색이 비쳐 보여요.</p>
-    <canvas id="cropCv" width="520" height="650" aria-label="끌어서 위치를 맞추세요"></canvas>
+    <p class="hint">티켓 이미지 칸과 같은 비율입니다. 끌어서 위치를 맞추십시오. 확대 바를 왼쪽으로 줄이면 여백이 생기고, 그 부분은 티켓 색이 비쳐 보입니다.</p>
+    <canvas id="cropCv" width="520" height="650" aria-label="끌어서 위치를 맞추십시오"></canvas>
     <label class="zoom" for="zoom">확대 <input id="zoom" type="range" min="25" max="400" value="100"></label>
     <div class="row2">
       <button class="btn" id="cropOther" type="button">다른 이미지</button>
@@ -479,15 +500,15 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   ];
   var FONTS = [];
   FONTGROUPS.forEach(function (g) { g.f.forEach(function (f) { FONTS.push(f); }); });
-  var DEF = { hero: "#6b7076", nameColor: "", tColor: "", inkColor: "", nsPt: 44, tsPt: 21, fsPt: 13, side: "right", disp: "Noto Serif KR", body: "Noto Sans KR", photo: "", view: "public" };
+  var DEF = { hero: "#343434", nameColor: "", tColor: "", inkColor: "", nsPt: 44, tsPt: 21, fsPt: 13, side: "right", disp: "Noto Serif KR", body: "Noto Sans KR", photo: "", view: "public" };
   function withDef(o) { var r = {}, k; for (k in DEF) r[k] = DEF[k]; for (k in o) r[k] = o[k]; return r; }
 
   var BLANK = withDef({
     f: { tag: "작품명", tag2: "", sub: "발음 혹은 공란", say: "“한 마디”", name: "이름" },
     info: [{ l: "성별", v: "", p: 1 }, { l: "나이", v: "", p: 1 }, { l: "생일", v: "", p: 1 }, { l: "키", v: "", p: 1 }, { l: "직업", v: "", p: 1 }],
     tickets: [
-      { kind: "tl", h: "연표", p: 1, w: "half", items: [{ d: "연도", a: "나이", e: "사건", n: "설명을 적어 주세요.", p: 1 }] },
-      { kind: "note", h: "기타 설정", p: 1, w: "half", items: [{ t: "제목", b: "설정을 자유롭게 적어 주세요.", p: 1 }] }
+      { kind: "tl", h: "연표", p: 1, w: "half", items: [{ d: "연도", a: "나이", e: "사건", n: "설명을 적어 주십시오.", p: 1 }] },
+      { kind: "note", h: "기타 설정", p: 1, w: "half", items: [{ t: "제목", b: "설정을 자유롭게 적어 주십시오.", p: 1 }] }
     ]
   });
   var $ = function (id) { return document.getElementById(id); };
@@ -552,11 +573,11 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
       card.style.setProperty("--panel", "#" + bm(0) + bm(1) + bm(2));
     } else { card.style.removeProperty("--paper"); card.style.removeProperty("--panel"); }
     if (pnColor) card.style.setProperty("--panel", pnColor);
-    pnIn.value = pnColor || "#f5f6f8";
-    bgIn.value = bgColor || "#eef0f2";
+    pnIn.value = pnColor || "#fafafa";
+    bgIn.value = bgColor || "#f4f4f4";
     nameColorIn.value = nameColor || on;
     tColorIn.value = on;
-    inkIn.value = inkColor || "#1c2a32";
+    inkIn.value = inkColor || "#343434";
   }
   function setHero(c) { heroColor.value = c; applyColors(); }
   /* saved colors: kept in this browser, separate from the card */
@@ -574,7 +595,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   }
   function renderSaved() {
     var box = $("sw"); box.textContent = "";
-    if (!saved.length) { var em = document.createElement("em"); em.className = "swh"; em.textContent = "저장한 색이 아직 없어요"; box.appendChild(em); return; }
+    if (!saved.length) { var em = document.createElement("em"); em.className = "swh"; em.textContent = "저장한 색이 아직 없습니다"; box.appendChild(em); return; }
     saved.forEach(function (c, i) {
       var w = document.createElement("span"); w.className = "swi";
       var b = document.createElement("button");
@@ -589,7 +610,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   $("svAdd").addEventListener("click", function () {
     var c = targetEl().value.toLowerCase();
     if (saved.indexOf(c) < 0) { saved.unshift(c); saved = saved.slice(0, 24); persistColors(); renderSaved(); }
-    setStatus(c + " 색을 저장했어요.");
+    setStatus(c + " 색을 저장했습니다.");
   });
   renderSaved();
   heroColor.addEventListener("input", function () { applyColors(); queueSave(); });
@@ -624,22 +645,10 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     return s;
   }
   function mkCtl(item) {
-    var c = document.createElement("div");
-    c.className = "ctl"; c.setAttribute("data-html2canvas-ignore", "");
-    var g = document.createElement("button"); g.type = "button"; g.className = "grip"; g.textContent = "⋮⋮"; g.setAttribute("aria-label", "끌어서 순서 바꾸기"); g.title = "끌어서 순서 바꾸기";
-    var v = document.createElement("button"); v.type = "button"; v.className = "vis"; v.title = "공개/비공개 전환";
-    var d = document.createElement("button"); d.type = "button"; d.className = "del"; d.textContent = "×"; d.setAttribute("aria-label", "삭제"); d.title = "삭제";
-    c.appendChild(g); c.appendChild(v); c.appendChild(d);
     var b = document.createElement("span"); b.className = "badge"; b.textContent = "비공개"; b.contentEditable = "false";
-    item.appendChild(c); item.appendChild(b);
-    syncVis(item);
+    item.appendChild(b);
   }
-  function syncVis(item) {
-    var v = item.querySelector(".vis");
-    var pub = item.getAttribute("data-p") !== "0";
-    v.textContent = pub ? "공개" : "비공개";
-    v.setAttribute("aria-pressed", pub ? "true" : "false");
-  }
+  function syncVis() {}
   function itemBase(cls, p) {
     var it = document.createElement("div");
     it.className = "item " + cls;
@@ -671,20 +680,13 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     it.appendChild(ed("div", "nt-b", "b", o.b, false, "내용"));
     mkCtl(it); return it;
   }
-  function syncW(it) {
-    var f = it.getAttribute("data-w") === "f", b = it.querySelector(".wid");
-    if (!b) return;
-    b.textContent = f ? "반칸" : "전체";
-    b.title = f ? "반칸 너비로 줄이기" : "전체 너비로 넓히기";
-  }
+  function syncW() {}
   function buildSec(o) {
     var kind = o.kind === "tl" ? "tl" : "note";
     var it = itemBase("tk sec", o.p);
     it.setAttribute("data-kind", kind);
     it.setAttribute("data-w", o.w === "f" ? "f" : "h");
     mkCtl(it);
-    var wb = document.createElement("button"); wb.type = "button"; wb.className = "wid";
-    it.querySelector(".ctl").insertBefore(wb, it.querySelector(".vis")); syncW(it);
     var h = document.createElement("div");
     h.className = "sec-h hero-bg"; h.setAttribute("data-f", "h"); h.setAttribute("data-ph", "제목");
     h.contentEditable = "true"; h.textContent = o.h == null ? "" : o.h;
@@ -752,7 +754,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   function syncPhotoUi() {
     $("photoSplit").checked = photoSplit;
     var w = $("photoWhich"); w.hidden = !photoSplit;
-    w.textContent = "지금 편집 중: " + (curSlot() === "pub" ? "공개용" : "비공개용") + " 이미지. 위의 공개용/비공개용 버튼으로 바꿔 가며 올리세요.";
+    w.textContent = "현재 " + (curSlot() === "pub" ? "공개용" : "비공개용") + ". 위의 공개용/비공개용 버튼으로 전환 가능.";
   }
   function showPhoto(url) {
     photoData = url || "";
@@ -773,7 +775,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   function syncColUi() {
     $("colSplit").checked = colSplit;
     var w = $("colWhich"); w.hidden = !colSplit;
-    w.textContent = "지금 편집 중: " + (colView === "public" ? "공개용" : "비공개용") + " 색상. 위의 공개용/비공개용 버튼으로 바꿔 가며 지정하세요.";
+    w.textContent = "현재 " + (colView === "public" ? "공개용" : "비공개용") + ". 위의 공개용/비공개용 버튼으로 전환 가능.";
   }
   function swapCol(v) {
     if (colSplit && v !== colView) {
@@ -788,7 +790,45 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     else { if (colView === "private" && colPub) loadCol(colPub); colSplit = false; colPriv = colPub = null; }
     syncColUi(); queueSave();
   });
+  /* separate text for the public and private views: group nm = name + pronunciation, group sy = one-liner */
+  var TXG = { nm: ["name", "sub"], sy: ["say"] }, txSp = { nm: false, sy: false }, txSt = { nm: { public: null, private: null }, sy: { public: null, private: null } }, txView = "public";
+  function txEl(k) { return card.querySelector('[data-k="' + k + '"]'); }
+  function snapG(g) { var o = {}; TXG[g].forEach(function (k) { o[k] = txEl(k).textContent; }); return o; }
+  function loadG(g, o) { TXG[g].forEach(function (k) { if (o && typeof o[k] === "string") txEl(k).textContent = o[k]; }); }
+  function syncTxUi() {
+    $("txSplitNm").checked = txSp.nm; $("txSplitSy").checked = txSp.sy;
+    [["txWhichNm", txSp.nm], ["txWhichSy", txSp.sy]].forEach(function (x) {
+      var w = $(x[0]); w.hidden = !x[1];
+      w.textContent = "현재 " + (txView === "public" ? "공개용" : "비공개용") + ". 위의 공개용/비공개용 버튼으로 전환 가능.";
+    });
+  }
+  function swapTx(v) {
+    Object.keys(TXG).forEach(function (g) {
+      if (txSp[g] && v !== txView) { txSt[g][txView] = snapG(g); if (txSt[g][v]) loadG(g, txSt[g][v]); }
+    });
+    txView = v; syncTxUi();
+  }
+  function bindTx(id, g) {
+    $(id).addEventListener("change", function () {
+      if ($(id).checked) { txSp[g] = true; txSt[g][txView === "public" ? "private" : "public"] = snapG(g); }
+      else { if (txView === "private" && txSt[g].public) loadG(g, txSt[g].public); txSp[g] = false; txSt[g] = { public: null, private: null }; }
+      syncTxUi(); queueSave();
+    });
+  }
+  bindTx("txSplitNm", "nm"); bindTx("txSplitSy", "sy");
+  function txPack(view) {
+    var o = {};
+    Object.keys(TXG).forEach(function (g) {
+      if (!txSp[g]) return;
+      var d = txView === view ? snapG(g) : txSt[g][view];
+      if (d) Object.keys(d).forEach(function (k) { o[k] = d[k]; });
+    });
+    return o;
+  }
+  function setSay(on) { var e = card.querySelector(".sayw"); if (on) e.removeAttribute("data-off"); else e.setAttribute("data-off", ""); $("sayOn").checked = on; layout(); }
+  $("sayOn").addEventListener("change", function () { setSay($("sayOn").checked); queueSave(); });
   function setView(v) {
+    swapTx(v);
     swapCol(v);
     card.setAttribute("data-view", v);
     $("vPrivate").setAttribute("aria-pressed", v === "private" ? "true" : "false");
@@ -829,7 +869,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
       hero: baseCol().hero, nameColor: baseCol().nameColor, tColor: baseCol().tColor, inkColor: baseCol().inkColor, bgColor: baseCol().bgColor, pnColor: baseCol().pnColor,
       colSplit: colSplit ? 1 : 0, colPriv: colSplit ? (colView === "private" ? snapCol() : colPriv) : null,
       tagShow: tagCfg.show1 ? 1 : 0, tag2Show: tagCfg.show2 ? 1 : 0, tagNoO: tagCfg.noO, tagNoP: tagCfg.noP, tagNoA: tagCfg.noA, tagPhA: tagCfg.phA, tagPhO: tagCfg.phO, tagPhP: tagCfg.phP, tagFont: tagCfg.font, nsPt: Number(nsIn.value), ssPt: Number(ssIn.value), sayFont: $("sayFont").value, secPt: Number($("secSize").value), tsPt: Number(tsIn.value), fsPt: Number(fsIn.value), side: sideSel.value,
-      disp: dispSel.value, body: bodySel.value, photo: photoPriv, photoPub: photoPub, origPriv: origPriv, origPub: origPub, photoSplit: photoSplit ? 1 : 0, perfStyle: perfStyle, edgeStyle: edgeStyle, scrOn: scrCfg.on ? 1 : 0, scrColor: scrCfg.c, dcSerial: dcCfg.serial ? 1 : 0, dcAdmit: dcCfg.admit ? 1 : 0, dcBand: dcCfg.band ? 1 : 0, dcPos: dcCfg.pos, stickers: readStickers(), view: card.getAttribute("data-view")
+      disp: dispSel.value, body: bodySel.value, photo: photoPriv, photoPub: photoPub, origPriv: origPriv, origPub: origPub, photoSplit: photoSplit ? 1 : 0, perfStyle: perfStyle, edgeStyle: edgeStyle, scrOn: scrCfg.on ? 1 : 0, scrColor: scrCfg.c, dcSerial: dcCfg.serial ? 1 : 0, dcAdmit: dcCfg.admit ? 1 : 0, dcBand: dcCfg.band ? 1 : 0, dcPos: dcCfg.pos, sayOn: card.querySelector(".sayw").hasAttribute("data-off") ? 0 : 1, txSp: (txSp.nm ? "n" : "") + (txSp.sy ? "s" : ""), txPub: txPack("public"), txPriv: txPack("private"), order: blkOrder.join(), stickers: readStickers(), view: card.getAttribute("data-view")
     };
   }
   function hexOr(v) { return /^#[0-9a-f]{6}$/i.test(v || "") ? v : ""; }
@@ -860,7 +900,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     }
     tk.forEach(function (t) { panel.appendChild(buildSec(t)); });
     nameColor = hexOr(s.nameColor); tColor = hexOr(s.tColor); inkColor = hexOr(s.inkColor); bgColor = hexOr(s.bgColor); pnColor = hexOr(s.pnColor);
-    heroColor.value = hexOr(s.hero) || DEF.hero;
+    heroColor.value = (hexOr(s.hero) && hexOr(s.hero).toLowerCase() !== "#6b7076") ? hexOr(s.hero) : DEF.hero;
     applyColors();
     colView = "public"; colSplit = false; colPriv = colPub = null;
     if (s.colSplit && s.colPriv && typeof s.colPriv === "object") { colSplit = true; colPub = snapCol(); colPriv = s.colPriv; }
@@ -891,6 +931,19 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     scrCfg.on = s.scrOn == null ? true : !!s.scrOn; scrCfg.c = hexOr(s.scrColor) || "#000000"; applyScr();
     dcCfg.serial = s.dcSerial == null ? true : !!s.dcSerial; dcCfg.admit = !!s.dcAdmit; dcCfg.band = !!s.dcBand;
     dcCfg.pos = s.dcPos === "top" ? "top" : "bot";
+    (function () { var o = typeof s.order === "string" ? s.order.split(",") : []; blkOrder = ["ticket", "sayw", "panel"].every(function (k) { return o.indexOf(k) >= 0; }) && o.length === 3 ? o : ["ticket", "sayw", "panel"]; applyOrder(); })();
+    setSay(s.sayOn !== 0);
+    txView = s.view === "private" ? "private" : "public";
+    var spv = typeof s.txSp === "string" ? s.txSp : s.txSplit ? "ns" : "";
+    txSp = { nm: spv.indexOf("n") >= 0, sy: spv.indexOf("s") >= 0 };
+    Object.keys(TXG).forEach(function (g) {
+      txSt[g] = { public: null, private: null };
+      if (!txSp[g]) return;
+      var pu = {}, pr = {}; TXG[g].forEach(function (k) { pu[k] = s.txPub && s.txPub[k]; pr[k] = s.txPriv && s.txPriv[k]; });
+      txSt[g] = { public: pu, private: pr };
+      if (typeof pu[TXG[g][0]] !== "string" || typeof pr[TXG[g][0]] !== "string") { txSp[g] = false; txSt[g] = { public: null, private: null }; }
+    });
+    syncTxUi();
     applyDeco();
     renderStickers(Array.isArray(s.stickers) ? s.stickers : []);
     setView(s.view === "private" ? "private" : "public");
@@ -932,7 +985,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   $("dcPos").addEventListener("change", function () { dcCfg.pos = $("dcPos").value; applyDeco(); layout(); queueSave(); });
   /* stickers: free-placed images on top of the card */
   var stkLayer = card, selStk = null;
-  var stkSize = $("stkSize"), stkRot = $("stkRot"), stkVis = $("stkVis"), stkDel = $("stkDel");
+  var stkSize = $("stkSize"), stkRot = $("stkRot"), stkDel = $("stkDel"), stkDelT = null;
   function cardScale() { var w = card.getBoundingClientRect().width; return w ? w / 1100 : 1; }
   function makeStk(o) {
     var el = document.createElement("div");
@@ -961,11 +1014,10 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     selStk = el;
     stkList().forEach(function (e) { e.classList.toggle("sel", e === el); });
     var on = !!el;
-    stkSize.disabled = stkRot.disabled = stkVis.disabled = stkDel.disabled = !on;
+    stkSize.disabled = stkRot.disabled = !on; stkDel.disabled = stkList().length === 0;
     if (on) {
       stkSize.value = el._d.w; stkRot.value = el._d.r;
       $("stkSizeO").textContent = Math.round(el._d.w) + "px"; $("stkRotO").textContent = Math.round(el._d.r) + "도";
-      stkVis.textContent = el.getAttribute("data-p") === "0" ? "공개용에도 표시" : "비공개용에만 표시";
     }
   }
   function addStkFile(file) {
@@ -982,7 +1034,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
       var el = makeStk({ src: src, x: (1100 - w) / 2, y: Math.max(40, (card.offsetHeight - h) / 2), w: w, r: 0, p: 1 });
       card.appendChild(el); selectStk(el); queueSave();
     };
-    img.onerror = function () { URL.revokeObjectURL(url); setStatus("이미지를 불러오지 못했어요."); };
+    img.onerror = function () { URL.revokeObjectURL(url); setStatus("이미지를 불러오지 못했습니다."); };
     img.src = url;
   }
   $("stkAdd").addEventListener("click", function () { $("stkInput").click(); });
@@ -992,8 +1044,12 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   });
   stkSize.addEventListener("input", function () { if (!selStk) return; selStk._d.w = Number(stkSize.value); $("stkSizeO").textContent = Math.round(selStk._d.w) + "px"; placeStk(selStk); queueSave(); });
   stkRot.addEventListener("input", function () { if (!selStk) return; selStk._d.r = Number(stkRot.value); $("stkRotO").textContent = Math.round(selStk._d.r) + "도"; placeStk(selStk); queueSave(); });
-  stkVis.addEventListener("click", function () { if (!selStk) return; selStk.setAttribute("data-p", selStk.getAttribute("data-p") === "0" ? "1" : "0"); selectStk(selStk); queueSave(); });
-  stkDel.addEventListener("click", function () { if (!selStk) return; selStk.remove(); selectStk(null); queueSave(); });
+  function resetDelBtn() { clearTimeout(stkDelT); stkDelT = null; stkDel.textContent = "일괄 삭제"; }
+  stkDel.addEventListener("click", function () {
+    if (!stkList().length) return;
+    if (!stkDelT) { stkDel.textContent = "정말 모두 삭제?"; stkDelT = setTimeout(resetDelBtn, 3000); return; }
+    resetDelBtn(); stkList().forEach(function (e) { e.remove(); }); selectStk(null); queueSave();
+  });
   card.addEventListener("pointerdown", function (e) {
     var el = e.target.closest ? e.target.closest(".stk") : null;
     if (!el || el.parentNode !== card) { if (selStk && !(e.target.closest && e.target.closest(".grip"))) selectStk(null); return; }
@@ -1015,7 +1071,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     el.addEventListener("pointermove", mv); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
   });
   document.addEventListener("keydown", function (e) {
-    if ((e.key === "Delete" || e.key === "Backspace") && selStk && !(e.target.closest && e.target.closest("input,textarea,select,[contenteditable]"))) { stkDel.click(); }
+    if ((e.key === "Delete" || e.key === "Backspace") && selStk && !(e.target.closest && e.target.closest("input,textarea,select,[contenteditable]"))) { if (selStk) { selStk.remove(); selectStk(null); queueSave(); } }
   });
 
   function queueSave() {
@@ -1104,6 +1160,36 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
       b.style.left = Math.max(26, Math.min(left, max)) + "px";
     });
   }
+  /* block order: profile ticket / one-liner / sections */
+  var blkOrder = ["ticket", "sayw", "panel"];
+  function blkEl(k) { return card.querySelector('.blk[data-blk="' + k + '"]'); }
+  function applyOrder() {
+    blkOrder.forEach(function (k, i) { var e = blkEl(k); if (e) e.style.order = String(i + 1); });
+  }
+  function dragBlock(el, pid) {
+    var key = el.getAttribute("data-blk");
+    try { card.setPointerCapture(pid); } catch (err) {}
+    el.classList.add("drag");
+    function mv(ev) {
+      var others = blkOrder.filter(function (k) { return k !== key; }), idx = others.length;
+      for (var i = 0; i < others.length; i++) {
+        var r = blkEl(others[i]).getBoundingClientRect();
+        if (ev.clientY < r.top + r.height / 2) { idx = i; break; }
+      }
+      var next = others.slice(); next.splice(idx, 0, key);
+      if (next.join() !== blkOrder.join()) { blkOrder = next; applyOrder(); layout(); }
+    }
+    function up() {
+      document.removeEventListener("pointermove", mv);
+      document.removeEventListener("pointerup", up);
+      document.removeEventListener("pointercancel", up);
+      el.classList.remove("drag"); layout(); queueSave();
+    }
+    document.addEventListener("pointermove", mv);
+    document.addEventListener("pointerup", up);
+    document.addEventListener("pointercancel", up);
+  }
+  applyOrder();
   function layout() {
     buildDecor();
     placeAdd();
@@ -1133,19 +1219,42 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     document.execCommand("insertText", false, text);
   });
   card.addEventListener("input", function () { layout(); queueSave(); });
-  card.addEventListener("click", function (e) {
-    var item = e.target.closest ? e.target.closest(".item") : null;
-    if (!item) return;
-    if (e.target.closest(".wid")) {
-      item.setAttribute("data-w", item.getAttribute("data-w") === "f" ? "h" : "f");
-      syncW(item); layout(); queueSave();
-    } else if (e.target.closest(".vis")) {
-      item.setAttribute("data-p", item.getAttribute("data-p") === "0" ? "1" : "0");
-      syncVis(item); refresh(); queueSave();
-    } else if (e.target.closest(".del")) {
-      item.remove(); refresh(); queueSave();
-    }
+  /* right-click (long press on touch) menu */
+  var ctxm = document.createElement("div"); ctxm.id = "ctxm"; ctxm.hidden = true; document.body.appendChild(ctxm);
+  var ctxItem = null;
+  function closeCtx() { ctxm.hidden = true; ctxItem = null; }
+  function openCtx(item, x, y) {
+    ctxItem = item; ctxm.innerHTML = "";
+    function mk(act, label, cls) { var b = document.createElement("button"); b.type = "button"; b.setAttribute("data-act", act); b.textContent = label; if (cls) b.className = cls; ctxm.appendChild(b); }
+    mk("vis", item.getAttribute("data-p") === "0" ? "공개로 바꾸기" : "비공개로 바꾸기");
+    if (item.classList.contains("sec") && item.parentNode === panel) mk("wid", item.getAttribute("data-w") === "f" ? "반칸으로 줄이기" : "전체 너비로 넓히기");
+    mk("del", item.classList.contains("sec") ? "섹션 삭제" : "삭제", "dl");
+    ctxm.hidden = false;
+    var w = ctxm.offsetWidth, h = ctxm.offsetHeight;
+    ctxm.style.left = Math.max(4, Math.min(x, window.innerWidth - w - 4)) + "px";
+    ctxm.style.top = Math.max(4, Math.min(y, window.innerHeight - h - 4)) + "px";
+  }
+  ctxm.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("button") : null, item = ctxItem;
+    if (!b || !item) return;
+    var act = b.getAttribute("data-act");
+    closeCtx();
+    if (act === "wid") { item.setAttribute("data-w", item.getAttribute("data-w") === "f" ? "h" : "f"); layout(); queueSave(); }
+    else if (act === "vis") { item.setAttribute("data-p", item.getAttribute("data-p") === "0" ? "1" : "0"); if (item.classList.contains("stk")) { if (selStk === item) selectStk(item); } else refresh(); queueSave(); }
+    else if (act === "del") { item.remove(); if (selStk === item) selectStk(null); refresh(); queueSave(); }
   });
+  document.addEventListener("pointerdown", function (e) { if (!ctxm.hidden && !(e.target.closest && e.target.closest("#ctxm"))) closeCtx(); }, true);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeCtx(); });
+  window.addEventListener("resize", closeCtx);
+  window.addEventListener("scroll", closeCtx, true);
+  card.addEventListener("contextmenu", function (e) {
+    var item = e.target.closest ? (e.target.closest(".item") || e.target.closest(".stk")) : null;
+    if (!item) return;
+    e.preventDefault();
+    if (Date.now() - touchAt < 1500) return;
+    openCtx(item, e.clientX, e.clientY);
+  });
+
   function addTo(box, build, data) {
     var it = build(data);
     box.appendChild(it); refresh(); queueSave();
@@ -1153,28 +1262,23 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   }
   $("addInfo").addEventListener("click", function () { addTo(infoBox, buildInfo, { l: "항목", v: "내용", p: 1 }); });
   $("addTlSec").addEventListener("click", function () {
-    addTo(pickCol(), buildSec, { kind: "tl", h: "연표", p: 1, items: [{ d: "연도", a: "나이", e: "사건", n: "설명을 적어 주세요.", p: 1 }] });
+    addTo(pickCol(), buildSec, { kind: "tl", h: "연표", p: 1, items: [{ d: "연도", a: "나이", e: "사건", n: "설명을 적어 주십시오.", p: 1 }] });
   });
   $("addSec").addEventListener("click", function () {
-    addTo(pickCol(), buildSec, { kind: "note", h: "새 섹션", p: 1, items: [{ t: "제목", b: "내용을 적어 주세요.", p: 1 }] });
+    addTo(pickCol(), buildSec, { kind: "note", h: "새 섹션", p: 1, items: [{ t: "제목", b: "내용을 적어 주십시오.", p: 1 }] });
   });
   panel.addEventListener("click", function (e) {
     var b = e.target.closest ? e.target.closest(".addn") : null;
     if (!b) return;
     var list = b.parentNode.querySelector(".nlist");
-    if (b.closest(".sec").getAttribute("data-kind") === "tl") addTo(list, buildTl, { d: "연도", a: "나이", e: "사건", n: "설명을 적어 주세요.", p: 1 });
-    else addTo(list, buildNote, { t: "제목", b: "내용을 적어 주세요.", p: 1 });
+    if (b.closest(".sec").getAttribute("data-kind") === "tl") addTo(list, buildTl, { d: "연도", a: "나이", e: "사건", n: "설명을 적어 주십시오.", p: 1 });
+    else addTo(list, buildNote, { t: "제목", b: "내용을 적어 주십시오.", p: 1 });
   });
 
   /* drag to reorder */
   function sortable(box, horizontal) {
-    box.addEventListener("pointerdown", function (e) {
-      var g = e.target.closest ? e.target.closest(".grip") : null;
-      if (!g) return;
-      var item = g.closest(".item");
-      if (!item || item.parentNode !== box) return;
-      e.preventDefault();
-      try { card.setPointerCapture(e.pointerId); } catch (err) {}
+    box.__drag = function (item, pid) {
+      try { card.setPointerCapture(pid); } catch (err) {}
       item.classList.add("drag");
       function mv(ev) {
         var kids = Array.prototype.filter.call(box.children, function (c) { return c !== item && c.offsetParent !== null && !c.classList.contains("fill"); });
@@ -1198,7 +1302,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
       document.addEventListener("pointermove", mv);
       document.addEventListener("pointerup", up);
       document.addEventListener("pointercancel", up);
-    });
+    };
   }
   sortable(infoBox, true);
 
@@ -1206,16 +1310,11 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   function allLists() { return Array.prototype.slice.call(panel.querySelectorAll(".nlist")); }
   function itemKind(it) { return it.classList.contains("trow") ? "tl" : "note"; }
   function listKind(l) { return l.closest(".sec").getAttribute("data-kind"); }
-  card.addEventListener("pointerdown", function (e) {
-    var g = e.target.closest ? e.target.closest(".grip") : null;
-    if (!g) return;
-    var item = g.closest(".item");
-    if (!item) return;
+  function dragMain(item, pid) {
     var par = item.parentNode;
     var isTicket = item.classList.contains("sec") && par === panel;
     if (!isTicket && !(par.classList && par.classList.contains("nlist"))) return;
-    e.preventDefault();
-    try { card.setPointerCapture(e.pointerId); } catch (err) {}
+    try { card.setPointerCapture(pid); } catch (err) {}
     item.classList.add("drag");
     function mv(ev) {
       if (isTicket) {
@@ -1258,6 +1357,62 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     document.addEventListener("pointermove", mv);
     document.addEventListener("pointerup", up);
     document.addEventListener("pointercancel", up);
+  }
+  /* press and hold to move (touch, or mouse held still); right-click / tap after hold opens the menu */
+  var holdT = null, holdEl = null, touchAt = 0;
+  function pickDrag(t, pid) {
+    if (t.classList.contains("blk") && !t.classList.contains("panel")) { dragBlock(t, pid); return true; }
+    var par = t.parentNode;
+    if (par === infoBox) { infoBox.__drag(t, pid); return true; }
+    if (t.classList.contains("item") && ((t.classList.contains("sec") && par === panel) || (par.classList && par.classList.contains("nlist")))) { dragMain(t, pid); return true; }
+    return false;
+  }
+  function holdClear() { if (holdT) { clearTimeout(holdT); holdT = null; } }
+  card.addEventListener("pointerdown", function (e) {
+    holdClear();
+    var tg = e.target;
+    if (!tg.closest || e.button > 0) return;
+    if (e.pointerType !== "mouse") touchAt = Date.now();
+    var stkT = tg.closest(".stk");
+    if (stkT && e.pointerType !== "mouse") {
+      var qx = e.clientX, qy = e.clientY, qt = setTimeout(function () { cl(); openCtx(stkT, qx, qy); }, 520);
+      var cl = function () { clearTimeout(qt); document.removeEventListener("pointermove", qm); document.removeEventListener("pointerup", cl); document.removeEventListener("pointercancel", cl); };
+      var qm = function (ev) { if (Math.abs(ev.clientX - qx) + Math.abs(ev.clientY - qy) > 10) cl(); };
+      document.addEventListener("pointermove", qm); document.addEventListener("pointerup", cl); document.addEventListener("pointercancel", cl);
+    }
+    if (tg.closest(".photo, .stk, .add, button, #ctxm")) return;
+    var t = tg.closest(".item") || (tg.closest(".blk") && !tg.closest(".panel") ? tg.closest(".blk") : null);
+    if (!t) return;
+    var sx = e.clientX, sy = e.clientY, pid = e.pointerId, touch = e.pointerType !== "mouse", moved = false;
+    function mv(ev) { if (Math.abs(ev.clientX - sx) + Math.abs(ev.clientY - sy) > (touch ? 10 : 6)) { moved = true; if (holdT) { holdClear(); cleanup(); } } }
+    function cleanup() { document.removeEventListener("pointermove", mv); if (!holdEl) { document.removeEventListener("pointerup", end); document.removeEventListener("pointercancel", end); } }
+    function end() { holdClear(); document.removeEventListener("pointermove", mv); document.removeEventListener("pointerup", end); document.removeEventListener("pointercancel", end); }
+    document.addEventListener("pointermove", mv);
+    document.addEventListener("pointerup", end);
+    document.addEventListener("pointercancel", end);
+    holdT = setTimeout(function () {
+      holdT = null; moved = false;
+      var sel = window.getSelection && window.getSelection(); if (sel) sel.removeAllRanges();
+      if (document.activeElement && document.activeElement.blur && card.contains(document.activeElement)) document.activeElement.blur();
+      if (!pickDrag(t, pid)) { end(); return; }
+      holdEl = t; t.classList.add("holding");
+      function block(ev) { ev.preventDefault(); }
+      document.addEventListener("selectstart", block);
+      document.addEventListener("touchmove", block, { passive: false });
+      function mv2(ev) { if (Math.abs(ev.clientX - sx) + Math.abs(ev.clientY - sy) > (touch ? 10 : 6)) moved = true; }
+      function fin() {
+        document.removeEventListener("pointermove", mv); document.removeEventListener("pointermove", mv2);
+        document.removeEventListener("pointerup", fin); document.removeEventListener("pointercancel", fin);
+        document.removeEventListener("pointerup", end); document.removeEventListener("pointercancel", end);
+        document.removeEventListener("selectstart", block); document.removeEventListener("touchmove", block);
+        var el = holdEl; holdEl = null; el.classList.remove("holding");
+        if (touch && !moved && t.classList.contains("item") && t.isConnected) { var r = t.getBoundingClientRect(); openCtx(t, Math.min(sx, r.right - 10), sy); }
+      }
+      document.removeEventListener("pointermove", mv);
+      document.addEventListener("pointermove", mv2);
+      document.addEventListener("pointerup", fin);
+      document.addEventListener("pointercancel", fin);
+    }, touch ? 480 : 420);
   });
 
   /* view and fonts */
@@ -1357,7 +1512,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   $("photoBtn").addEventListener("click", openFile);
   $("cropOther").addEventListener("click", openFile);
   $("cropBtn").addEventListener("click", cropCurrent);
-  $("delPhotoBtn").addEventListener("click", function () { setPhoto(""); queueSave(); setStatus("이미지를 지웠어요."); });
+  $("delPhotoBtn").addEventListener("click", function () { setPhoto(""); queueSave(); setStatus("이미지를 지웠습니다."); });
   photo.addEventListener("click", cropCurrent);
   $("photoSplit").addEventListener("change", function () {
     photoSplit = $("photoSplit").checked;
@@ -1381,7 +1536,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
       small.src = du;
       photoInput.value = "";
     };
-    img.onerror = function () { URL.revokeObjectURL(url); setStatus("이 파일은 이미지로 열 수 없어요. JPG나 PNG를 써 보세요."); };
+    img.onerror = function () { URL.revokeObjectURL(url); setStatus("이 파일은 이미지로 열 수 없습니다. JPG나 PNG를 써 보십시오."); };
     img.src = url;
   });
 
@@ -1390,14 +1545,14 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     var t = 0, on = false;
     btn.addEventListener("click", function () {
       if (!on) {
-        on = true; btn.textContent = "지금 내용이 사라져요. 한 번 더 누르세요";
+        on = true; btn.textContent = "지금 내용이 사라집니다. 한 번 더 누르십시오";
         t = setTimeout(function () { on = false; btn.textContent = label; }, 3500);
         return;
       }
       clearTimeout(t); on = false; btn.textContent = label; run();
     });
   }
-  armed($("blankBtn"), "빈 양식으로", function () { applyState(BLANK); queueSave(); setStatus("빈 양식으로 바꿨어요."); });
+  armed($("blankBtn"), "빈 양식으로", function () { applyState(BLANK); queueSave(); setStatus("빈 양식으로 바꿨습니다."); });
 
   /* export */
   var saveBtn = $("saveBtn");
@@ -1417,7 +1572,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   var busy = false;
   saveBtn.addEventListener("click", function () {
     if (busy) return;
-    if (!window.html2canvas) { setStatus("이미지 도구를 불러오지 못했어요. 새로고침 후 다시 눌러 주세요."); return; }
+    if (!window.html2canvas) { setStatus("이미지 도구를 불러오지 못했습니다. 새로고침 후 다시 눌러 주십시오."); return; }
     busy = true; setStatus("이미지를 만드는 중이에요…");
     var active = document.activeElement; if (active && active.blur) active.blur();
     var sample = "가나다라 ABC abc 123";
@@ -1442,18 +1597,18 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
       return new Promise(function (res, rej) { canvas.toBlob(function (b) { b ? res(b) : rej(new Error("blob")); }, "image/png"); });
     }).then(function (blob) {
       showPreview(blob);
-      if (!dl) { setStatus("아래 이미지를 길게 누르거나 우클릭해서 저장하세요."); return; }
+      if (!dl) { setStatus("아래 이미지를 길게 누르거나 우클릭해서 저장하십시오."); return; }
       return dl.save({ filename: fileName(), data: blob }).then(function () {
-        setStatus("저장했어요.");
+        setStatus("저장했습니다.");
       }, function (err) {
         var c = err && err.code;
-        if (c === "declined") setStatus("저장을 취소했어요. 아래 이미지는 그대로 있어요.");
-        else if (c === "host_unavailable") setStatus("이 앱에서는 파일을 저장할 수 없어요. 브라우저에서 열어 주세요.");
-        else if (c === "rate_limited") setStatus("잠시 뒤에 다시 눌러 주세요.");
-        else setStatus("저장하지 못했어요. 아래 이미지를 길게 눌러 저장해 보세요.");
+        if (c === "declined") setStatus("저장을 취소했습니다. 아래 이미지는 그대로 있습니다.");
+        else if (c === "host_unavailable") setStatus("이 앱에서는 파일을 저장할 수 없습니다. 브라우저에서 열어 주십시오.");
+        else if (c === "rate_limited") setStatus("잠시 뒤에 다시 눌러 주십시오.");
+        else setStatus("저장하지 못했습니다. 아래 이미지를 길게 눌러 저장해 보십시오.");
       });
     }).catch(function () {
-      setStatus("이미지를 만들지 못했어요. 다시 눌러 주세요.");
+      setStatus("이미지를 만들지 못했습니다. 다시 눌러 주십시오.");
     }).then(function () { busy = false; });
   });
 
