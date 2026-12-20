@@ -1335,7 +1335,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     Object.keys(groups).forEach(function (g) {
       var a = groups[g]; if (a.length < 2) return;
       var hs = a.map(function (k) { return k.offsetHeight; }), mx = Math.max.apply(null, hs), mn = Math.min.apply(null, hs);
-      if (mx - mn > 0 && mx - mn <= 48) { a.forEach(function (k) { k.style.minHeight = mx + "px"; }); changed = true; }
+      if (mx - mn > 0 && mx - mn <= 6) { a.forEach(function (k) { k.style.minHeight = mx + "px"; }); changed = true; }
     });
     if (changed) spans();
   }
