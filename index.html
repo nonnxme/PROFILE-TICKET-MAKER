@@ -64,6 +64,9 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 .side .pn-b { padding: 14px 16px 16px; }
 .side .frow { padding: 11px 0; border-top: 1px dashed var(--line); }
 .side .frow:first-child { padding-top: 0; border-top: 0; }
+.side .frow.nosep { padding-top: 0; border-top: 0; }
+.ngrp { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.gl { font-size: 13px; font-weight: 700; color: var(--accent); }
 .side .frow:last-child { padding-bottom: 0; }
 .side .frow .fl { font-weight: 700; font-size: 13px; align-self: start; padding-top: 9px; }
 .side .frow .fnote { grid-column: 2 / -1; font-size: 12.5px; color: var(--muted); padding: 9px 2px; }
@@ -167,6 +170,9 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 #addInfo { position: absolute; right: 0; bottom: calc(100% + 4px); margin: 0; z-index: 3; }
 .tinfo { margin-top: 22px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px dashed var(--tline); }
 .irow { position: relative; display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 12px 14px 13px; border-bottom: 1px dashed var(--tline); }
+.card[data-info="fit"] .tinfo { display: flex; flex-wrap: wrap; }
+.card[data-info="fit"] .irow { flex: 1 1 auto; }
+.card[data-info="fit"] .irow.fill { display: none; }
 .irow.fill { pointer-events: none; padding-top: 0; padding-bottom: 0; }
 .il { font-size: calc(10.5px * var(--fs)); letter-spacing: 0.18em; opacity: 0.72; }
 .il:empty:not([contenteditable]) { display: none; }
@@ -256,7 +262,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 
 /* timeline and notes tickets */
 .tk { position: relative; min-width: 0; background: var(--panel); }
-.tk.sec { background: linear-gradient(var(--hero), var(--hero)) 0 0 / 100% 46px no-repeat, var(--panel); }
+.tk.sec { background: linear-gradient(var(--hero), var(--hero)) 0 0 / 100% 43px no-repeat, var(--panel); }
 .tk::before, .tk::after { content: ""; position: absolute; top: 34px; z-index: 2; width: 24px; height: 24px; border-radius: 50%; background: var(--paper); }
 .tk::before { left: -12px; }
 .tk::after { right: -12px; }
@@ -373,11 +379,15 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
       </div>
     </section>
     <section class="pn">
-      <h2 class="pn-h">이름</h2>
+      <h2 class="pn-h">프로필</h2>
       <div class="pn-b">
-        <label class="field" for="txSplitNm"><input id="txSplitNm" type="checkbox"> 공개/비공개 따로 설정</label>
-        <p class="pn-hint" id="txWhichNm" hidden></p>
-        <div class="frow"><span class="fl">글자</span><select id="dispFont" aria-label="이름 글꼴"></select><input id="nameSize" type="range" min="18" max="68" step="1" value="44" aria-label="이름 크기"><output class="val" id="nameSizeV">44pt</output></div>
+        <div class="ngrp">
+          <span class="gl">이름</span>
+          <label class="field" for="txSplitNm"><input id="txSplitNm" type="checkbox"> 공개/비공개 따로 설정</label>
+          <p class="pn-hint" id="txWhichNm" hidden></p>
+          <div class="frow nosep"><span class="fl">글자</span><select id="dispFont" aria-label="이름 글꼴"></select><input id="nameSize" type="range" min="18" max="68" step="1" value="44" aria-label="이름 크기"><output class="val" id="nameSizeV">44pt</output></div>
+        </div>
+        <div class="frow"><span class="fl">인적사항</span><select id="infoMode" aria-label="인적사항 배치"><option value="grid">일정한 간격</option><option value="fit">여백 없이</option></select></div>
       </div>
     </section>
     <section class="pn">
@@ -894,6 +904,8 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   function setSay(on) { var e = card.querySelector(".sayw"); if (on) e.removeAttribute("data-off"); else e.setAttribute("data-off", ""); $("sayOn").checked = on; layout(); }
   function setPack(m) { m = m === "stretch" || m === "free" ? m : "pack"; card.setAttribute("data-pack", m); $("packMode").value = m; layout(); }
   $("packMode").addEventListener("change", function () { setPack($("packMode").value); queueSave(); });
+  function setInfoMode(m) { m = m === "fit" ? "fit" : "grid"; card.setAttribute("data-info", m); $("infoMode").value = m; layout(); }
+  $("infoMode").addEventListener("change", function () { setInfoMode($("infoMode").value); queueSave(); });
   function setSecOn(on) { if (on) card.removeAttribute("data-notitle"); else card.setAttribute("data-notitle", ""); $("secOn").checked = on; layout(); }
   $("secOn").addEventListener("change", function () { setSecOn($("secOn").checked); queueSave(); });
   $("sayOn").addEventListener("change", function () { setSay($("sayOn").checked); queueSave(); });
@@ -939,7 +951,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
       hero: baseCol().hero, nameColor: baseCol().nameColor, tColor: baseCol().tColor, inkColor: baseCol().inkColor, bgColor: baseCol().bgColor, pnColor: baseCol().pnColor,
       colSplit: colSplit ? 1 : 0, colPriv: colSplit ? (colView === "private" ? snapCol() : colPriv) : null,
       secFont: $("secFont").value, tagShow: tagCfg.show1 ? 1 : 0, tag2Show: tagCfg.show2 ? 1 : 0, tagNoO: tagCfg.noO, tagNoP: tagCfg.noP, tagNoA: tagCfg.noA, tagPhA: tagCfg.phA, tagPhO: tagCfg.phO, tagPhP: tagCfg.phP, tagFont: tagCfg.font, nsPt: Number(nsIn.value), ssPt: Number(ssIn.value), sayFont: $("sayFont").value, secPt: Number($("secSize").value), tsPt: Number(tsIn.value), fsPt: Number(fsIn.value), side: sideSel.value,
-      disp: dispSel.value, body: bodySel.value, photo: photoPriv, photoPub: photoPub, origPriv: origPriv, origPub: origPub, photoSplit: photoSplit ? 1 : 0, perfStyle: perfStyle, edgeStyle: edgeStyle, scrOn: scrCfg.on ? 1 : 0, scrColor: scrCfg.c, dcSerial: dcCfg.serial ? 1 : 0, dcAdmit: dcCfg.admit ? 1 : 0, dcBand: dcCfg.band ? 1 : 0, dcPos: dcCfg.pos, frOn: frCfg.on ? 1 : 0, frStyle: frCfg.style, frC: frCfg.c, stubC: baseCol().stubC, titleC: baseCol().titleC, sayC: baseCol().sayC, pack: card.getAttribute("data-pack") || "pack", sayOn: card.querySelector(".sayw").hasAttribute("data-off") ? 0 : 1, txSp: (txSp.nm ? "n" : "") + (txSp.sy ? "s" : "") + (txSp.sec ? "t" : ""), txPub: txPack("public"), txPriv: txPack("private"), order: blkOrder.join(), stickers: readStickers(), view: card.getAttribute("data-view")
+      disp: dispSel.value, body: bodySel.value, photo: photoPriv, photoPub: photoPub, origPriv: origPriv, origPub: origPub, photoSplit: photoSplit ? 1 : 0, perfStyle: perfStyle, edgeStyle: edgeStyle, scrOn: scrCfg.on ? 1 : 0, scrColor: scrCfg.c, dcSerial: dcCfg.serial ? 1 : 0, dcAdmit: dcCfg.admit ? 1 : 0, dcBand: dcCfg.band ? 1 : 0, dcPos: dcCfg.pos, frOn: frCfg.on ? 1 : 0, frStyle: frCfg.style, frC: frCfg.c, stubC: baseCol().stubC, titleC: baseCol().titleC, sayC: baseCol().sayC, pack: card.getAttribute("data-pack") || "pack", info_mode: card.getAttribute("data-info") || "grid", sayOn: card.querySelector(".sayw").hasAttribute("data-off") ? 0 : 1, txSp: (txSp.nm ? "n" : "") + (txSp.sy ? "s" : "") + (txSp.sec ? "t" : ""), txPub: txPack("public"), txPriv: txPack("private"), order: blkOrder.join(), stickers: readStickers(), view: card.getAttribute("data-view")
     };
   }
   function hexOr(v) { return /^#[0-9a-f]{6}$/i.test(v || "") ? v : ""; }
@@ -1005,7 +1017,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     dcCfg.pos = s.dcPos === "top" ? "top" : "bot";
     frCfg.on = s.frOn == null ? true : !!s.frOn; frCfg.style = ["solid","dot","dbl","round","corner"].indexOf(s.frStyle) >= 0 ? s.frStyle : "dash"; frCfg.c = hexOr(s.frC) || "";
     (function () { var o = typeof s.order === "string" ? s.order.split(",") : []; blkOrder = ["ticket", "sayw", "panel"].every(function (k) { return o.indexOf(k) >= 0; }) && o.length === 3 ? o : ["ticket", "sayw", "panel"]; applyOrder(); })();
-    setSay(s.sayOn !== 0); setSecOn(true); setPack(s.pack === 0 ? "free" : s.pack);
+    setSay(s.sayOn !== 0); setSecOn(true); setInfoMode(s.info_mode); setPack(s.pack === 0 ? "free" : s.pack);
     txView = s.view === "private" ? "private" : "public";
     var spv = typeof s.txSp === "string" ? s.txSp : s.txSplit ? "ns" : "";
     txSp = { nm: spv.indexOf("n") >= 0, sy: spv.indexOf("s") >= 0, sec: spv.indexOf("t") >= 0 };
