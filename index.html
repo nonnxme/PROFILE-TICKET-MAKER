@@ -133,7 +133,9 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 .card [contenteditable]:empty::before { content: attr(data-ph); color: #9aa7af; }
 .hero-bg { background-color: var(--hero); background-image: linear-gradient(110deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 46%); color: var(--onhero); }
 .hero-bg [contenteditable]:hover { background: rgba(255, 255, 255, 0.14); }
+.hero-bg [contenteditable]:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
 .hero-bg [contenteditable]:focus { background: rgba(255, 255, 255, 0.2); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.55); }
+.hero-bg [contenteditable]:focus { background: color-mix(in srgb, currentColor 20%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, currentColor 55%, transparent); }
 .hero-bg [contenteditable]:empty::before { color: currentColor; opacity: 0.45; }
 .top { position: relative; display: flex; justify-content: flex-end; min-height: 22px; }
 .vl { position: relative; margin-bottom: 4px; padding: 6px 22px; font-size: calc(12px * var(--fs)); letter-spacing: 0.3em; text-indent: 0.3em; font-weight: 600; }
@@ -242,7 +244,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 .tk::before, .tk::after { content: ""; position: absolute; top: 34px; z-index: 2; width: 24px; height: 24px; border-radius: 50%; background: var(--paper); }
 .tk::before { left: -12px; }
 .tk::after { right: -12px; }
-.sec-h { display: block; height: 46px; padding: 0 26px; line-height: 46px; font-family: var(--body); font-size: var(--secs, calc(16px * var(--fs))); font-weight: 600; border-bottom: 2px dashed var(--panel); }
+.sec-h { display: block; height: 46px; padding: 0 26px; line-height: 46px; font-family: var(--secf, var(--body)); font-size: var(--secs, calc(16px * var(--fs))); font-weight: 600; border-bottom: 2px dashed var(--panel); }
 .tk-b { padding: 8px 26px 22px; }
 .item { position: relative; }
 .item.drag { opacity: 0.55; }
@@ -252,7 +254,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 .trow.last::before { bottom: auto; height: 26px; }
 .trow.first.last::before { display: none; }
 .dot { position: absolute; left: 0; top: 17px; width: 18px; height: 18px; border-radius: 50%; background: var(--panel); border: 4px solid var(--hero); }
-.date { grid-column: 2; display: flex; flex-direction: column; padding-top: 2px; }
+.date { grid-column: 2; display: flex; flex-direction: column; gap: 4px; padding-top: 2px; }
 .date .d { font-weight: 700; color: var(--ink); }
 .date .a { font-size: calc(12px * var(--fs)); color: var(--mute); }
 .evw { grid-column: 3; min-width: 0; padding-top: 2px; }
@@ -369,7 +371,9 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
       <h2 class="pn-h">본문</h2>
       <div class="pn-b">
         <div class="frow"><span class="fl">글자</span><select id="bodyFont" aria-label="본문 글꼴"></select><input id="textSize" type="range" min="8" max="20" step="1" value="13" aria-label="본문 크기"><output class="val" id="textSizeV">11pt</output></div>
-        <div class="frow"><span class="fl">칸 제목</span><span class="fnote">본문 글꼴과 같음</span><input id="secSize" type="range" min="8" max="30" step="1" value="14" aria-label="칸 제목 크기"><output class="val" id="secSizeV">14pt</output></div>
+        <div class="frow"><span class="fl">칸 제목</span><select id="secFont" aria-label="칸 제목 글꼴"></select><input id="secSize" type="range" min="8" max="30" step="1" value="14" aria-label="칸 제목 크기"><output class="val" id="secSizeV">14pt</output></div>
+        <label class="field" for="txSplitSec"><input id="txSplitSec" type="checkbox"> 공개/비공개 따로 설정</label>
+        <p class="pn-hint" id="txWhichSec" hidden></p>
       </div>
     </section>
     <section class="pn wide">
@@ -543,12 +547,13 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     (kind === "disp" ? dispSel : bodySel).value = f.n;
   }
   FONTGROUPS.forEach(function (g) {
-    [dispSel, bodySel, $("tgFont"), $("sayFont")].forEach(function (sel) {
+    [dispSel, bodySel, $("tgFont"), $("sayFont"), $("secFont")].forEach(function (sel) {
       var og = document.createElement("optgroup"); og.label = g.c;
       g.f.forEach(function (f) { var o = document.createElement("option"); o.value = f.n; o.textContent = f.n; og.appendChild(o); });
       sel.appendChild(og);
     });
   });
+  (function () { var o = document.createElement("option"); o.value = ""; o.textContent = "본문 글꼴과 같음"; $("secFont").insertBefore(o, $("secFont").firstChild); })();
   fontLinks["Noto Sans KR"] = true; fontLinks["Noto Serif KR"] = true;
 
   function lum(hex) {
@@ -687,6 +692,8 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     it.setAttribute("data-kind", kind);
     it.setAttribute("data-w", o.w === "f" ? "f" : "h");
     mkCtl(it);
+    if (typeof o.hpub === "string") it.setAttribute("data-hpublic", o.hpub);
+    if (typeof o.hpriv === "string") it.setAttribute("data-hprivate", o.hpriv);
     var h = document.createElement("div");
     h.className = "sec-h hero-bg"; h.setAttribute("data-f", "h"); h.setAttribute("data-ph", "제목");
     h.contentEditable = "true"; h.textContent = o.h == null ? "" : o.h;
@@ -699,9 +706,15 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     it.appendChild(h); it.appendChild(body); it.appendChild(add);
     return it;
   }
+  function secTitle(sec, v) {
+    if (!txSp.sec) return undefined;
+    if (v === txView) return sec.querySelector(".sec-h").textContent;
+    var a = sec.getAttribute("data-h" + v);
+    return a == null ? sec.querySelector(".sec-h").textContent : a;
+  }
   function readTickets() {
     return Array.prototype.map.call(panel.children, function (sec) {
-      return { kind: sec.getAttribute("data-kind"), w: sec.getAttribute("data-w") === "f" ? "f" : "h", h: sec.querySelector(".sec-h").textContent, p: sec.getAttribute("data-p") === "0" ? 0 : 1, items: readList(sec.querySelector(".nlist")) };
+      return { kind: sec.getAttribute("data-kind"), w: sec.getAttribute("data-w") === "f" ? "f" : "h", h: sec.querySelector(".sec-h").textContent, hpub: secTitle(sec, "public"), hpriv: secTitle(sec, "private"), p: sec.getAttribute("data-p") === "0" ? 0 : 1, items: readList(sec.querySelector(".nlist")) };
     });
   }
   function renderList(box, list, build) {
@@ -737,6 +750,8 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   function setTagFont(n) { tagCfg.font = setVarFont("--tagf", $("tgFont"), n); }
   function setSecSize(v) { v = Math.round(Number(v)) || 14; card.style.setProperty("--secs", v + "pt"); $("secSize").value = v; $("secSizeV").textContent = v + "pt"; }
   $("secSize").addEventListener("input", function () { setSecSize($("secSize").value); layout(); queueSave(); });
+  function setSecFont(n) { if (!n) { card.style.removeProperty("--secf"); $("secFont").value = ""; return; } setVarFont("--secf", $("secFont"), n); }
+  $("secFont").addEventListener("change", function () { setSecFont($("secFont").value); queueSave(); setTimeout(layout, 400); });
   function setSayFont(n) { setVarFont("--fsay", $("sayFont"), n); }
   [["tnO", "noO"], ["tnP", "noP"], ["tnA", "noA"], ["tpO", "phO"], ["tpP", "phP"], ["tpA", "phA"]].forEach(function (x) {
     $(x[0]).addEventListener("change", function () { tagCfg[x[1]] = $(x[0]).value; applyTag(); layout(); queueSave(); });
@@ -791,13 +806,14 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     syncColUi(); queueSave();
   });
   /* separate text for the public and private views: group nm = name + pronunciation, group sy = one-liner */
-  var TXG = { nm: ["name", "sub"], sy: ["say"] }, txSp = { nm: false, sy: false }, txSt = { nm: { public: null, private: null }, sy: { public: null, private: null } }, txView = "public";
+  var TXG = { nm: ["name", "sub"], sy: ["say"] }, txSp = { nm: false, sy: false, sec: false }, txSt = { nm: { public: null, private: null }, sy: { public: null, private: null } }, txView = "public";
   function txEl(k) { return card.querySelector('[data-k="' + k + '"]'); }
   function snapG(g) { var o = {}; TXG[g].forEach(function (k) { o[k] = txEl(k).textContent; }); return o; }
   function loadG(g, o) { TXG[g].forEach(function (k) { if (o && typeof o[k] === "string") txEl(k).textContent = o[k]; }); }
   function syncTxUi() {
     $("txSplitNm").checked = txSp.nm; $("txSplitSy").checked = txSp.sy;
-    [["txWhichNm", txSp.nm], ["txWhichSy", txSp.sy]].forEach(function (x) {
+    $("txSplitSec").checked = txSp.sec;
+    [["txWhichNm", txSp.nm], ["txWhichSy", txSp.sy], ["txWhichSec", txSp.sec]].forEach(function (x) {
       var w = $(x[0]); w.hidden = !x[1];
       w.textContent = "현재 " + (txView === "public" ? "공개용" : "비공개용") + ". 위의 공개용/비공개용 버튼으로 전환 가능.";
     });
@@ -806,6 +822,13 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     Object.keys(TXG).forEach(function (g) {
       if (txSp[g] && v !== txView) { txSt[g][txView] = snapG(g); if (txSt[g][v]) loadG(g, txSt[g][v]); }
     });
+    if (txSp.sec && v !== txView) {
+      Array.prototype.forEach.call(panel.children, function (sec) {
+        var h = sec.querySelector(".sec-h");
+        sec.setAttribute("data-h" + txView, h.textContent);
+        var a = sec.getAttribute("data-h" + v); if (a != null) h.textContent = a;
+      });
+    }
     txView = v; syncTxUi();
   }
   function bindTx(id, g) {
@@ -816,6 +839,15 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     });
   }
   bindTx("txSplitNm", "nm"); bindTx("txSplitSy", "sy");
+  $("txSplitSec").addEventListener("change", function () {
+    var on = $("txSplitSec").checked, other = txView === "public" ? "private" : "public";
+    Array.prototype.forEach.call(panel.children, function (sec) {
+      var h = sec.querySelector(".sec-h");
+      if (on) sec.setAttribute("data-h" + other, h.textContent);
+      else { if (txView === "private" && sec.getAttribute("data-hpublic") != null) h.textContent = sec.getAttribute("data-hpublic"); sec.removeAttribute("data-hpublic"); sec.removeAttribute("data-hprivate"); }
+    });
+    txSp.sec = on; syncTxUi(); queueSave();
+  });
   function txPack(view) {
     var o = {};
     Object.keys(TXG).forEach(function (g) {
@@ -868,8 +900,8 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
       f: f, info: readList(infoBox), tickets: readTickets(),
       hero: baseCol().hero, nameColor: baseCol().nameColor, tColor: baseCol().tColor, inkColor: baseCol().inkColor, bgColor: baseCol().bgColor, pnColor: baseCol().pnColor,
       colSplit: colSplit ? 1 : 0, colPriv: colSplit ? (colView === "private" ? snapCol() : colPriv) : null,
-      tagShow: tagCfg.show1 ? 1 : 0, tag2Show: tagCfg.show2 ? 1 : 0, tagNoO: tagCfg.noO, tagNoP: tagCfg.noP, tagNoA: tagCfg.noA, tagPhA: tagCfg.phA, tagPhO: tagCfg.phO, tagPhP: tagCfg.phP, tagFont: tagCfg.font, nsPt: Number(nsIn.value), ssPt: Number(ssIn.value), sayFont: $("sayFont").value, secPt: Number($("secSize").value), tsPt: Number(tsIn.value), fsPt: Number(fsIn.value), side: sideSel.value,
-      disp: dispSel.value, body: bodySel.value, photo: photoPriv, photoPub: photoPub, origPriv: origPriv, origPub: origPub, photoSplit: photoSplit ? 1 : 0, perfStyle: perfStyle, edgeStyle: edgeStyle, scrOn: scrCfg.on ? 1 : 0, scrColor: scrCfg.c, dcSerial: dcCfg.serial ? 1 : 0, dcAdmit: dcCfg.admit ? 1 : 0, dcBand: dcCfg.band ? 1 : 0, dcPos: dcCfg.pos, sayOn: card.querySelector(".sayw").hasAttribute("data-off") ? 0 : 1, txSp: (txSp.nm ? "n" : "") + (txSp.sy ? "s" : ""), txPub: txPack("public"), txPriv: txPack("private"), order: blkOrder.join(), stickers: readStickers(), view: card.getAttribute("data-view")
+      secFont: $("secFont").value, tagShow: tagCfg.show1 ? 1 : 0, tag2Show: tagCfg.show2 ? 1 : 0, tagNoO: tagCfg.noO, tagNoP: tagCfg.noP, tagNoA: tagCfg.noA, tagPhA: tagCfg.phA, tagPhO: tagCfg.phO, tagPhP: tagCfg.phP, tagFont: tagCfg.font, nsPt: Number(nsIn.value), ssPt: Number(ssIn.value), sayFont: $("sayFont").value, secPt: Number($("secSize").value), tsPt: Number(tsIn.value), fsPt: Number(fsIn.value), side: sideSel.value,
+      disp: dispSel.value, body: bodySel.value, photo: photoPriv, photoPub: photoPub, origPriv: origPriv, origPub: origPub, photoSplit: photoSplit ? 1 : 0, perfStyle: perfStyle, edgeStyle: edgeStyle, scrOn: scrCfg.on ? 1 : 0, scrColor: scrCfg.c, dcSerial: dcCfg.serial ? 1 : 0, dcAdmit: dcCfg.admit ? 1 : 0, dcBand: dcCfg.band ? 1 : 0, dcPos: dcCfg.pos, sayOn: card.querySelector(".sayw").hasAttribute("data-off") ? 0 : 1, txSp: (txSp.nm ? "n" : "") + (txSp.sy ? "s" : "") + (txSp.sec ? "t" : ""), txPub: txPack("public"), txPriv: txPack("private"), order: blkOrder.join(), stickers: readStickers(), view: card.getAttribute("data-view")
     };
   }
   function hexOr(v) { return /^#[0-9a-f]{6}$/i.test(v || "") ? v : ""; }
@@ -918,6 +950,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     tagCfg.show2 = s.tag2Show != null ? !!s.tag2Show : false;
     setTagFont(s.tagFont || s.disp || DEF.disp);
     setSayFont(s.sayFont || s.disp || DEF.disp);
+    setSecFont(s.secFont || "");
     setSecSize(s.secPt);
     setSs(s.ssPt);
     var okImg = function (v) { return typeof v === "string" && v.indexOf("data:image/") === 0 ? v : ""; };
@@ -935,7 +968,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     setSay(s.sayOn !== 0);
     txView = s.view === "private" ? "private" : "public";
     var spv = typeof s.txSp === "string" ? s.txSp : s.txSplit ? "ns" : "";
-    txSp = { nm: spv.indexOf("n") >= 0, sy: spv.indexOf("s") >= 0 };
+    txSp = { nm: spv.indexOf("n") >= 0, sy: spv.indexOf("s") >= 0, sec: spv.indexOf("t") >= 0 };
     Object.keys(TXG).forEach(function (g) {
       txSt[g] = { public: null, private: null };
       if (!txSp[g]) return;
@@ -1101,12 +1134,12 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     var h = t.offsetHeight, w = t.offsetWidth, doc = t.ownerDocument;
     d.textContent = "";
     function tri(x, y, a, b, dir) {
-      var c = doc.createElement("i"); c.className = "zz";
+      var c = doc.createElement("i"); c.className = "zz"; var e = 1.5;
       c.style.left = x + "px"; c.style.top = y + "px";
-      if (dir === "l") { c.style.borderWidth = (b / 2) + "px 0 " + (b / 2) + "px " + a + "px"; c.style.borderLeftColor = "var(--paper)"; }
-      else if (dir === "r") { c.style.borderWidth = (b / 2) + "px " + a + "px " + (b / 2) + "px 0"; c.style.borderRightColor = "var(--paper)"; }
-      else if (dir === "t") { c.style.left = (x) + "px"; c.style.borderWidth = b + "px 11px 0 11px"; c.style.borderTopColor = "var(--paper)"; }
-      else { c.style.borderWidth = "0 11px " + b + "px 11px"; c.style.borderBottomColor = "var(--paper)"; }
+      if (dir === "l") { c.style.left = (x - e) + "px"; c.style.borderWidth = (b / 2) + "px 0 " + (b / 2) + "px " + (a + e) + "px"; c.style.borderLeftColor = "var(--paper)"; }
+      else if (dir === "r") { c.style.borderWidth = (b / 2) + "px " + (a + e) + "px " + (b / 2) + "px 0"; c.style.borderRightColor = "var(--paper)"; }
+      else if (dir === "t") { c.style.top = (y - e) + "px"; c.style.borderWidth = (b + e) + "px 11px 0 11px"; c.style.borderTopColor = "var(--paper)"; }
+      else { c.style.borderWidth = "0 11px " + (b + e) + "px 11px"; c.style.borderBottomColor = "var(--paper)"; }
       d.appendChild(c);
     }
     function dot(x, y) {
@@ -1573,10 +1606,10 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   saveBtn.addEventListener("click", function () {
     if (busy) return;
     if (!window.html2canvas) { setStatus("이미지 도구를 불러오지 못했습니다. 새로고침 후 다시 눌러 주십시오."); return; }
-    busy = true; setStatus("이미지를 만드는 중이에요…");
+    busy = true; setStatus("이미지를 만드는 중입니다…");
     var active = document.activeElement; if (active && active.blur) active.blur();
     var sample = "가나다라 ABC abc 123";
-    var loads = [dispSel.value, bodySel.value, $("tgFont").value, $("sayFont").value].reduce(function (a, n) { a.push(n); var fb = fontByName(n).fb; if (fb) a.push(fb); return a; }, []).map(function (n) {
+    var loads = [dispSel.value, bodySel.value, $("tgFont").value, $("sayFont").value, $("secFont").value || bodySel.value].reduce(function (a, n) { a.push(n); var fb = fontByName(n).fb; if (fb) a.push(fb); return a; }, []).map(function (n) {
       loadFont(n);
       return document.fonts && document.fonts.load ? document.fonts.load('700 16px "' + n + '"', sample).catch(function () {}) : Promise.resolve();
     });
