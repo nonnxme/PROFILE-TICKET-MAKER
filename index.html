@@ -256,6 +256,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 
 /* timeline and notes tickets */
 .tk { position: relative; min-width: 0; background: var(--panel); }
+.tk.sec { background: linear-gradient(var(--hero), var(--hero)) 0 0 / 100% 46px no-repeat, var(--panel); }
 .tk::before, .tk::after { content: ""; position: absolute; top: 34px; z-index: 2; width: 24px; height: 24px; border-radius: 50%; background: var(--paper); }
 .tk::before { left: -12px; }
 .tk::after { right: -12px; }
