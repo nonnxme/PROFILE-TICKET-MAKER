@@ -71,12 +71,12 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 .side .pn-b .frow { width: 100%; }
 @media (max-width: 960px) { .layout { grid-template-columns: minmax(0, 1fr); } .side { position: static; max-height: none; overflow: visible; padding: 0 9px; } }
 .panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.pn { position: relative; min-width: 0; background: var(--surface); border: 1px solid var(--line); }
+.pn { position: relative; min-width: 0; background: var(--surface); border: 0; }
 .pn.wide { grid-column: 1 / -1; }
 .pn-h { position: relative; margin: 0; height: 42px; line-height: 40px; padding: 0 20px; border-bottom: 2px dashed var(--bg); font-size: 13px; font-weight: 700; letter-spacing: 0.16em; color: var(--on-ticket); background-color: var(--ticket); background-image: none; }
-.pn::before, .pn::after { content: ""; position: absolute; top: 33px; z-index: 2; width: 9px; height: 16px; background: var(--bg); border: 1px solid var(--line); }
-.pn::before { left: -1px; border-left: 0; border-radius: 0 8px 8px 0; }
-.pn::after { right: -1px; border-right: 0; border-radius: 8px 0 0 8px; }
+.pn::before, .pn::after { content: ""; position: absolute; top: 33px; z-index: 2; width: 9px; height: 16px; background: var(--bg); border: 0; }
+.pn::before { left: 0; border-radius: 0 8px 8px 0; }
+.pn::after { right: 0; border-radius: 8px 0 0 8px; }
 .pn-b { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 16px 20px 18px; }
 .pn-b.rows { flex-direction: column; align-items: stretch; gap: 12px; }
 .frow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
@@ -85,9 +85,10 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 .frow input[type="range"] { flex: 2 1 140px; min-width: 0; accent-color: var(--ticket); }
 .frow .val { text-align: right; }
 .crow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; width: 100%; }
-.cgrid { align-items: start; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 8px; }
-.cc { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
-.cc .field { flex-direction: column; align-items: flex-start; gap: 6px; }
+.cgrid { align-items: start; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 6px; }
+.cc { display: flex; flex-direction: row; flex-wrap: nowrap; align-items: flex-end; gap: 4px; min-width: 0; }
+.cc .field { flex-direction: column; align-items: flex-start; gap: 3px; }
+.cc .btn.mini { padding: 4px 6px; min-height: 0; font-size: 11px; }
 .crow + .crow { padding-top: 12px; border-top: 1px dashed var(--line); }
 @media (max-width: 720px) { .panels { grid-template-columns: minmax(0, 1fr); } }
 .group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
@@ -140,6 +141,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 .top { position: relative; display: flex; justify-content: flex-end; min-height: 22px; }
 .vl { position: relative; margin-bottom: 4px; padding: 6px 22px; font-size: calc(12px * var(--fs)); letter-spacing: 0.3em; text-indent: 0.3em; font-weight: 600; }
 .vl { border: 2px solid var(--hero); }
+.vl.hero-bg { background-image: none; }
 .card[data-view="public"] .vl { background-color: var(--panel); background-image: none; color: var(--hero); border-color: transparent; }
 .card[data-view="public"] .vl::before, .card[data-view="public"] .vl::after { background-image: none; }
 .vl::before, .vl::after { content: ""; position: absolute; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background-color: var(--paper); background-repeat: no-repeat; background-size: 50% 100%; }
@@ -171,18 +173,21 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 .iv { font-size: calc(16px * var(--fs)); font-weight: 600; line-height: 1.5; min-height: 1.5em; white-space: pre-wrap; }
 .irow .badge { top: 6px; right: 6px; font-size: 10px; padding: 3px 6px; background: var(--onhero); color: var(--hero); }
 .card[data-view="private"] .tinfo .irow[data-p="0"] { padding-right: 14px; }
+.card[data-stubc] .tstub { background: var(--stubc); }
+.card[data-titlec] .tstub { color: var(--stubon); --onhero: var(--stubon); --tline: var(--stubline); }
+.card[data-sayc] .sayw { color: var(--sayc); --onhero: var(--sayc); --tline: var(--sayline); }
 .tstub { position: relative; width: 240px; flex: none; padding: 26px 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .perf { display: none; }
 .pline { position: absolute; width: 0; opacity: 0.9; }
 .zz { position: absolute; width: 0; height: 0; border-style: solid; border-color: transparent; }
 .card[data-edge="none"] .dc, .card[data-edge="none"] .tk::before, .card[data-edge="none"] .tk::after, .card[data-edge="none"] .sayw::before, .card[data-edge="none"] .sayw::after { display: none; }
 .card[data-edge="zig"] .tk::before, .card[data-edge="zig"] .tk::after, .card[data-edge="zig"] .sayw::before, .card[data-edge="zig"] .sayw::after { width: 0; height: 0; border-radius: 0; background: none; border: 12px solid transparent; }
-.card[data-edge="zig"] .tk::before, .card[data-edge="zig"] .sayw::before { left: 0; border-left-color: var(--paper); }
-.card[data-edge="zig"] .tk::after, .card[data-edge="zig"] .sayw::after { right: 0; border-right-color: var(--paper); }
+.card[data-edge="zig"] .tk::before, .card[data-edge="zig"] .sayw::before { left: -1.5px; border-left-width: 13.5px; border-left-color: var(--paper); }
+.card[data-edge="zig"] .tk::after, .card[data-edge="zig"] .sayw::after { right: -1.5px; border-right-width: 13.5px; border-right-color: var(--paper); }
 .card[data-edge="zig"] .hole { box-shadow: none; }
 .card[data-edge="zig"] .vl::before, .card[data-edge="zig"] .vl::after { width: 0; height: 0; margin-top: -8px; border-radius: 0; background: none !important; border: 8px solid transparent; }
-.card[data-edge="zig"] .vl::before { left: -2px; border-left-color: var(--paper); }
-.card[data-edge="zig"] .vl::after { right: -2px; border-right-color: var(--paper); }
+.card[data-edge="zig"] .vl::before { left: -3.5px; border-left-width: 9.5px; border-left-color: var(--paper); }
+.card[data-edge="zig"] .vl::after { right: -3.5px; border-right-width: 9.5px; border-right-color: var(--paper); }
 .hole { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: var(--paper); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2); }
 .perf i { display: none; }
 .photo {
@@ -229,7 +234,17 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 .ticket.has-photo .tag2:empty { border-top-color: transparent; }
 .tframe { position: absolute; inset: 18px; z-index: 2; border: 1px dashed var(--tline); pointer-events: none; }
 .ticket.has-photo .tframe { display: none; }
-.card[data-edge="zig"] .tframe { display: none; }
+.tframe { border-color: var(--frc, var(--tline)); }
+.card[data-fr="off"] .tframe { display: none; }
+.card[data-fr="solid"] .tframe { border-style: solid; }
+.card[data-fr="dot"] .tframe { border-style: dotted; border-width: 2px; }
+.card[data-fr="dbl"] .tframe { border-style: double; border-width: 4px; }
+.card[data-fr="round"] .tframe { border-radius: 14px; }
+.card[data-fr="corner"] .tframe { border: 0; --c: var(--frc, var(--tline)); background:
+  linear-gradient(var(--c),var(--c)) 0 0/22px 2px no-repeat, linear-gradient(var(--c),var(--c)) 0 0/2px 22px no-repeat,
+  linear-gradient(var(--c),var(--c)) 100% 0/22px 2px no-repeat, linear-gradient(var(--c),var(--c)) 100% 0/2px 22px no-repeat,
+  linear-gradient(var(--c),var(--c)) 0 100%/22px 2px no-repeat, linear-gradient(var(--c),var(--c)) 0 100%/2px 22px no-repeat,
+  linear-gradient(var(--c),var(--c)) 100% 100%/22px 2px no-repeat, linear-gradient(var(--c),var(--c)) 100% 100%/2px 22px no-repeat; }
 .ticket .add { margin-top: 14px; align-self: flex-start; color: var(--onhero); border-color: currentColor; }
 
 /* quote strip */
@@ -333,9 +348,9 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
       </div>
     </section>
     <section class="pn">
-      <h2 class="pn-h">작품명·부제목</h2>
+      <h2 class="pn-h">타이틀·부제목</h2>
       <div class="pn-b">
-        <label class="field" for="tgShow"><input id="tgShow" type="checkbox" checked> 작품명 표시</label>
+        <label class="field" for="tgShow"><input id="tgShow" type="checkbox" checked> 타이틀 표시</label>
         <label class="field" for="tg2Show"><input id="tg2Show" type="checkbox"> 부제목 표시</label>
         <label class="field" for="scrOn"><input id="scrOn" type="checkbox" checked> 그라데이션</label>
         <label class="field" for="scrColor">그라데이션 색 <input id="scrColor" type="color" value="#000000"></label>
@@ -347,7 +362,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
           <select id="tpO" aria-label="이미지 있을 때 방향"><option value="rot">90도 눕힘</option><option value="up">바르게</option></select>
           <select id="tpP" aria-label="이미지 있을 때 위치"><option value="top">상단</option><option value="mid">중앙</option><option value="bot">하단</option></select>
           <select id="tpA" aria-label="이미지 있을 때 정렬"><option value="c">가운데</option><option value="l">왼쪽</option><option value="r">오른쪽</option></select></span>
-        <div class="frow"><span class="fl">글자</span><select id="tgFont" aria-label="작품명 글꼴"></select><input id="tagSize" type="range" min="8" max="36" step="1" value="21" aria-label="작품명 크기"><output class="val" id="tagSizeV">21pt</output></div>
+        <div class="frow"><span class="fl">글자</span><select id="tgFont" aria-label="타이틀 글꼴"></select><input id="tagSize" type="range" min="8" max="36" step="1" value="21" aria-label="타이틀 크기"><output class="val" id="tagSizeV">21pt</output></div>
       </div>
     </section>
     <section class="pn">
@@ -383,18 +398,23 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
           <label class="field" for="colSplit"><input id="colSplit" type="checkbox"> 공개/비공개 따로 설정</label>
           <p class="pn-hint" id="colWhich" hidden></p>
         </div>
+        <h3 class="dgh">배경</h3>
         <div class="crow cgrid">
-          <span class="cc"><label class="field" for="heroColor">티켓색 <input id="heroColor" type="color" value="#343434"></label></span>
-          <span class="cc"><label class="field" for="pnColor">칸 배경색 <input id="pnColor" type="color" value="#fafafa"></label><button class="btn mini" id="pnAuto" type="button">자동</button></span>
-          <span class="cc"><label class="field" for="bgColor">배경색 <input id="bgColor" type="color" value="#f4f4f4"></label><button class="btn mini" id="bgAuto" type="button">자동</button></span>
+          <span class="cc"><label class="field" for="heroColor">티켓 <input id="heroColor" type="color" value="#343434"></label></span>
+          <span class="cc"><label class="field" for="stubColor">타이틀 <input id="stubColor" type="color" value="#343434"></label><button class="btn mini" id="stubAuto" type="button">자동</button></span>
+          <span class="cc"><label class="field" for="pnColor">본문 <input id="pnColor" type="color" value="#fafafa"></label><button class="btn mini" id="pnAuto" type="button">자동</button></span>
+          <span class="cc"><label class="field" for="bgColor">전체 <input id="bgColor" type="color" value="#f4f4f4"></label><button class="btn mini" id="bgAuto" type="button">자동</button></span>
         </div>
+        <h3 class="dgh">글자</h3>
         <div class="crow cgrid">
-          <span class="cc"><label class="field" for="nameColor">이름글자색 <input id="nameColor" type="color" value="#ffffff"></label><button class="btn mini" id="nameAuto" type="button">자동</button></span>
-          <span class="cc"><label class="field" for="tColor">티켓글자색 <input id="tColor" type="color" value="#ffffff"></label><button class="btn mini" id="tAuto" type="button">자동</button></span>
-          <span class="cc"><label class="field" for="inkColor">본문글자색 <input id="inkColor" type="color" value="#343434"></label><button class="btn mini" id="inkAuto" type="button">자동</button></span>
+          <span class="cc"><label class="field" for="nameColor">이름 <input id="nameColor" type="color" value="#ffffff"></label><button class="btn mini" id="nameAuto" type="button">자동</button></span>
+          <span class="cc"><label class="field" for="tColor">티켓 <input id="tColor" type="color" value="#ffffff"></label><button class="btn mini" id="tAuto" type="button">자동</button></span>
+          <span class="cc"><label class="field" for="titleColor">타이틀 <input id="titleColor" type="color" value="#ffffff"></label><button class="btn mini" id="titleAuto" type="button">자동</button></span>
+          <span class="cc"><label class="field" for="sayColor">한마디 <input id="sayColor" type="color" value="#ffffff"></label><button class="btn mini" id="sayAuto" type="button">자동</button></span>
+          <span class="cc"><label class="field" for="inkColor">본문 <input id="inkColor" type="color" value="#343434"></label><button class="btn mini" id="inkAuto" type="button">자동</button></span>
         </div>
         <div class="crow">
-          <label class="field" for="svTarget">색 저장 <select id="svTarget"><option value="hero">티켓색</option><option value="pn">칸 배경색</option><option value="bg">배경색</option><option value="name">이름 글자 색</option><option value="t">티켓 글자 색</option><option value="ink">본문 글자 색</option></select></label>
+          <label class="field" for="svTarget">색 저장 <select id="svTarget"><option value="hero">배경 · 티켓</option><option value="stub">배경 · 타이틀</option><option value="pn">배경 · 본문</option><option value="bg">배경 · 전체</option><option value="name">글자 · 이름</option><option value="t">글자 · 티켓</option><option value="title">글자 · 타이틀</option><option value="say">글자 · 한마디</option><option value="ink">글자 · 본문</option></select></label>
           <button class="btn mini" id="svAdd" type="button">지금 색 저장</button>
           <span class="sw" id="sw" aria-label="저장한 색"></span>
         </div>
@@ -412,6 +432,9 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
         <label class="field" for="dcSerial"><input id="dcSerial" type="checkbox" checked> 일련번호</label>
         <label class="field" for="dcAdmit"><input id="dcAdmit" type="checkbox"> 문구 도장</label>
         <label class="field" for="dcBand"><input id="dcBand" type="checkbox"> 가장자리 줄무늬</label>
+        <label class="field" for="frOn"><input id="frOn" type="checkbox" checked> 타이틀 테두리</label>
+        <label class="field" for="frStyle">테두리 모양 <select id="frStyle"><option value="dash">파선</option><option value="solid">실선</option><option value="dot">점선</option><option value="dbl">이중선</option><option value="round">둥근 파선</option><option value="corner">모서리만</option></select></label>
+        <span class="cc"><label class="field" for="frColor">테두리 색 <input id="frColor" type="color" value="#f4f4f4"></label><button class="btn mini" id="frAuto" type="button">자동</button></span>
         <label class="field" for="dcPos">일련번호·문구 위치 <select id="dcPos"><option value="bot">하단</option><option value="top">상단</option></select></label>
         <p class="pn-hint">일련번호와 문구는 카드에서 눌러 고쳐 쓸 수 있습니다.</p>
         <div class="dsep"></div>
@@ -420,7 +443,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
         <button class="btn" id="stkDel" type="button" disabled>일괄 삭제</button>
         <label class="sk-row"><span>크기</span><input id="stkSize" type="range" min="30" max="700" step="1" value="140" disabled><output id="stkSizeO">140px</output></label>
         <label class="sk-row"><span>회전</span><input id="stkRot" type="range" min="-180" max="180" step="1" value="0" disabled><output id="stkRotO">0도</output></label>
-        <p class="pn-hint" id="stkHint">투명 배경 PNG를 쓰면 도장처럼 올릴 수 있습니다. 카드 위의 스티커를 끌어서 옮기고, 눌러서 선택하면 크기와 회전을 조절할 수 있습니다. 스티커를 우클릭(모바일은 꾹 누르기)하면 공개/비공개 전환과 삭제를 할 수 있습니다.</p>
+        <p class="pn-hint" id="stkHint">카드 위의 이미지를 끌어서 옮기고, 눌러서 선택하면 크기와 회전을 조절할 수 있습니다. 이미지를 우클릭(모바일은 꾹 누르기)하면 공개/비공개 전환과 삭제를 할 수 있습니다.</p>
         <input class="hidden-input" id="stkInput" type="file" accept="image/*" tabindex="-1" aria-label="스티커 이미지 선택">
       </div>
     </section>
@@ -451,7 +474,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
           <div class="scrim"></div>
           <div class="ttag">
             <div class="tagr">
-              <div class="tag1" contenteditable="true" data-k="tag" data-ph="작품명">작품명</div>
+              <div class="tag1" contenteditable="true" data-k="tag" data-ph="타이틀">타이틀</div>
               <div class="tag2" contenteditable="true" data-k="tag2" data-ph="부제목"></div>
             </div>
           </div>
@@ -508,7 +531,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   function withDef(o) { var r = {}, k; for (k in DEF) r[k] = DEF[k]; for (k in o) r[k] = o[k]; return r; }
 
   var BLANK = withDef({
-    f: { tag: "작품명", tag2: "", sub: "발음 혹은 공란", say: "“한 마디”", name: "이름" },
+    f: { tag: "타이틀", tag2: "", sub: "발음 혹은 공란", say: "“한 마디”", name: "이름" },
     info: [{ l: "성별", v: "", p: 1 }, { l: "나이", v: "", p: 1 }, { l: "생일", v: "", p: 1 }, { l: "키", v: "", p: 1 }, { l: "직업", v: "", p: 1 }],
     tickets: [
       { kind: "tl", h: "연표", p: 1, w: "half", items: [{ d: "연도", a: "나이", e: "사건", n: "설명을 적어 주십시오.", p: 1 }] },
@@ -574,8 +597,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     else { card.style.removeProperty("--ink"); card.style.removeProperty("--mute"); }
     if (bgColor) {
       card.style.setProperty("--paper", bgColor);
-      var bm = function (i) { return Math.round(parseInt(bgColor.substr(1 + i * 2, 2), 16) * 0.55 + 255 * 0.45).toString(16).padStart(2, "0"); };
-      card.style.setProperty("--panel", "#" + bm(0) + bm(1) + bm(2));
+      card.style.removeProperty("--panel");
     } else { card.style.removeProperty("--paper"); card.style.removeProperty("--panel"); }
     if (pnColor) card.style.setProperty("--panel", pnColor);
     pnIn.value = pnColor || "#fafafa";
@@ -583,6 +605,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     nameColorIn.value = nameColor || on;
     tColorIn.value = on;
     inkIn.value = inkColor || "#343434";
+    if (typeof applyStub === "function") applyStub();
   }
   function setHero(c) { heroColor.value = c; applyColors(); }
   /* saved colors: kept in this browser, separate from the card */
@@ -591,11 +614,11 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   function persistColors() { try { localStorage.setItem(CKEY, JSON.stringify(saved)); } catch (e) {} }
   function targetEl() {
     var t = $("svTarget").value;
-    return t === "name" ? nameColorIn : t === "t" ? tColorIn : t === "ink" ? inkIn : t === "bg" ? bgIn : t === "pn" ? pnIn : heroColor;
+    return t === "stub" ? $("stubColor") : t === "title" ? $("titleColor") : t === "say" ? $("sayColor") : t === "name" ? nameColorIn : t === "t" ? tColorIn : t === "ink" ? inkIn : t === "bg" ? bgIn : t === "pn" ? pnIn : heroColor;
   }
   function applyTo(c) {
     var t = $("svTarget").value;
-    if (t === "name") nameColor = c; else if (t === "t") tColor = c; else if (t === "ink") inkColor = c; else if (t === "bg") bgColor = c; else if (t === "pn") pnColor = c; else heroColor.value = c;
+    if (t === "stub" || t === "title" || t === "say") { if (t === "stub") stubC = c; else if (t === "title") titleC = c; else sayC = c; applyStub(); queueSave(); return; } if (t === "name") nameColor = c; else if (t === "t") tColor = c; else if (t === "ink") inkColor = c; else if (t === "bg") bgColor = c; else if (t === "pn") pnColor = c; else heroColor.value = c;
     applyColors(); queueSave();
   }
   function renderSaved() {
@@ -780,10 +803,10 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   }
   /* per-view colors */
   var colSplit = false, colPriv = null, colPub = null, colView = "public";
-  function snapCol() { return { hero: heroColor.value, nameColor: nameColor, tColor: tColor, inkColor: inkColor, bgColor: bgColor, pnColor: pnColor }; }
+  function snapCol() { return { hero: heroColor.value, nameColor: nameColor, tColor: tColor, inkColor: inkColor, bgColor: bgColor, pnColor: pnColor, stubC: stubC, titleC: titleC, sayC: sayC }; }
   function loadCol(o) {
     heroColor.value = hexOr(o.hero) || DEF.hero;
-    nameColor = hexOr(o.nameColor); tColor = hexOr(o.tColor); inkColor = hexOr(o.inkColor); bgColor = hexOr(o.bgColor); pnColor = hexOr(o.pnColor);
+    nameColor = hexOr(o.nameColor); tColor = hexOr(o.tColor); inkColor = hexOr(o.inkColor); bgColor = hexOr(o.bgColor); pnColor = hexOr(o.pnColor); stubC = hexOr(o.stubC); titleC = hexOr(o.titleC); sayC = hexOr(o.sayC);
     applyColors();
   }
   function baseCol() { return colSplit && colView === "private" && colPub ? colPub : snapCol(); }
@@ -901,7 +924,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
       hero: baseCol().hero, nameColor: baseCol().nameColor, tColor: baseCol().tColor, inkColor: baseCol().inkColor, bgColor: baseCol().bgColor, pnColor: baseCol().pnColor,
       colSplit: colSplit ? 1 : 0, colPriv: colSplit ? (colView === "private" ? snapCol() : colPriv) : null,
       secFont: $("secFont").value, tagShow: tagCfg.show1 ? 1 : 0, tag2Show: tagCfg.show2 ? 1 : 0, tagNoO: tagCfg.noO, tagNoP: tagCfg.noP, tagNoA: tagCfg.noA, tagPhA: tagCfg.phA, tagPhO: tagCfg.phO, tagPhP: tagCfg.phP, tagFont: tagCfg.font, nsPt: Number(nsIn.value), ssPt: Number(ssIn.value), sayFont: $("sayFont").value, secPt: Number($("secSize").value), tsPt: Number(tsIn.value), fsPt: Number(fsIn.value), side: sideSel.value,
-      disp: dispSel.value, body: bodySel.value, photo: photoPriv, photoPub: photoPub, origPriv: origPriv, origPub: origPub, photoSplit: photoSplit ? 1 : 0, perfStyle: perfStyle, edgeStyle: edgeStyle, scrOn: scrCfg.on ? 1 : 0, scrColor: scrCfg.c, dcSerial: dcCfg.serial ? 1 : 0, dcAdmit: dcCfg.admit ? 1 : 0, dcBand: dcCfg.band ? 1 : 0, dcPos: dcCfg.pos, sayOn: card.querySelector(".sayw").hasAttribute("data-off") ? 0 : 1, txSp: (txSp.nm ? "n" : "") + (txSp.sy ? "s" : "") + (txSp.sec ? "t" : ""), txPub: txPack("public"), txPriv: txPack("private"), order: blkOrder.join(), stickers: readStickers(), view: card.getAttribute("data-view")
+      disp: dispSel.value, body: bodySel.value, photo: photoPriv, photoPub: photoPub, origPriv: origPriv, origPub: origPub, photoSplit: photoSplit ? 1 : 0, perfStyle: perfStyle, edgeStyle: edgeStyle, scrOn: scrCfg.on ? 1 : 0, scrColor: scrCfg.c, dcSerial: dcCfg.serial ? 1 : 0, dcAdmit: dcCfg.admit ? 1 : 0, dcBand: dcCfg.band ? 1 : 0, dcPos: dcCfg.pos, frOn: frCfg.on ? 1 : 0, frStyle: frCfg.style, frC: frCfg.c, stubC: baseCol().stubC, titleC: baseCol().titleC, sayC: baseCol().sayC, sayOn: card.querySelector(".sayw").hasAttribute("data-off") ? 0 : 1, txSp: (txSp.nm ? "n" : "") + (txSp.sy ? "s" : "") + (txSp.sec ? "t" : ""), txPub: txPack("public"), txPriv: txPack("private"), order: blkOrder.join(), stickers: readStickers(), view: card.getAttribute("data-view")
     };
   }
   function hexOr(v) { return /^#[0-9a-f]{6}$/i.test(v || "") ? v : ""; }
@@ -909,7 +932,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     Array.prototype.forEach.call(card.querySelectorAll("[data-k]"), function (el) {
       var k = el.getAttribute("data-k");
       var v = s.f && typeof s.f[k] === "string" ? s.f[k] : k === "serial" ? "No. 0001" : k === "admit" ? "ADMIT ONE" : "";
-      if (k === "tag" && v === "시나리오명") v = "작품명";
+      if (k === "tag" && (v === "시나리오명" || v === "작품명")) v = "타이틀";
       el.textContent = v;
     });
     var inf = s.info || [];
@@ -934,6 +957,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     nameColor = hexOr(s.nameColor); tColor = hexOr(s.tColor); inkColor = hexOr(s.inkColor); bgColor = hexOr(s.bgColor); pnColor = hexOr(s.pnColor);
     heroColor.value = (hexOr(s.hero) && hexOr(s.hero).toLowerCase() !== "#6b7076") ? hexOr(s.hero) : DEF.hero;
     applyColors();
+    stubC = hexOr(s.stubC) || ""; titleC = hexOr(s.titleC) || ""; sayC = hexOr(s.sayC) || "";
     colView = "public"; colSplit = false; colPriv = colPub = null;
     if (s.colSplit && s.colPriv && typeof s.colPriv === "object") { colSplit = true; colPub = snapCol(); colPriv = s.colPriv; }
     else if (s.colSplit && s.colPub && typeof s.colPub === "object") { colSplit = true; colPriv = snapCol(); loadCol(s.colPub); colPub = snapCol(); }
@@ -964,6 +988,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     scrCfg.on = s.scrOn == null ? true : !!s.scrOn; scrCfg.c = hexOr(s.scrColor) || "#000000"; applyScr();
     dcCfg.serial = s.dcSerial == null ? true : !!s.dcSerial; dcCfg.admit = !!s.dcAdmit; dcCfg.band = !!s.dcBand;
     dcCfg.pos = s.dcPos === "top" ? "top" : "bot";
+    frCfg.on = s.frOn == null ? true : !!s.frOn; frCfg.style = ["solid","dot","dbl","round","corner"].indexOf(s.frStyle) >= 0 ? s.frStyle : "dash"; frCfg.c = hexOr(s.frC) || "";
     (function () { var o = typeof s.order === "string" ? s.order.split(",") : []; blkOrder = ["ticket", "sayw", "panel"].every(function (k) { return o.indexOf(k) >= 0; }) && o.length === 3 ? o : ["ticket", "sayw", "panel"]; applyOrder(); })();
     setSay(s.sayOn !== 0);
     txView = s.view === "private" ? "private" : "public";
@@ -1002,6 +1027,38 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   $("scrColor").addEventListener("input", function () { scrCfg.c = $("scrColor").value; applyScr(); queueSave(); });
   /* ticket decorations */
   var dcCfg = { serial: true, admit: false, band: false, pos: "bot" };
+  var stubC = "", titleC = "", sayC = "";
+  function applyStub() {
+    var K = ["--stubc", "--stubon", "--stubline", "--sayc", "--sayline"];
+    K.forEach(function (k) { card.style.removeProperty(k); });
+    card.removeAttribute("data-stubc"); card.removeAttribute("data-titlec"); card.removeAttribute("data-sayc");
+    if (stubC) { card.setAttribute("data-stubc", ""); card.style.setProperty("--stubc", stubC); }
+    if (stubC || titleC) {
+      var on = titleC || (stubC ? (lum(stubC) > 0.62 ? "#1b1b1b" : "#ffffff") : (tColor || (lum(heroColor.value) > 0.62 ? "#1b1b1b" : "#ffffff")));
+      card.setAttribute("data-titlec", ""); card.style.setProperty("--stubon", on); card.style.setProperty("--stubline", rgba(on, 0.38));
+    }
+    if (sayC) { card.setAttribute("data-sayc", ""); card.style.setProperty("--sayc", sayC); card.style.setProperty("--sayline", rgba(sayC, 0.38)); }
+    $("stubColor").value = stubC || heroColor.value;
+    $("titleColor").value = titleC || (stubC ? (lum(stubC) > 0.62 ? "#1b1b1b" : "#ffffff") : $("tColor").value);
+    $("sayColor").value = sayC || $("tColor").value;
+  }
+  $("titleColor").addEventListener("input", function () { titleC = $("titleColor").value; applyStub(); queueSave(); });
+  $("titleAuto").addEventListener("click", function () { titleC = ""; applyStub(); queueSave(); });
+  $("sayColor").addEventListener("input", function () { sayC = $("sayColor").value; applyStub(); queueSave(); });
+  $("sayAuto").addEventListener("click", function () { sayC = ""; applyStub(); queueSave(); });
+  $("stubColor").addEventListener("input", function () { stubC = $("stubColor").value; applyStub(); queueSave(); });
+  $("stubAuto").addEventListener("click", function () { stubC = ""; applyStub(); queueSave(); });
+  var frCfg = { on: true, style: "dash", c: "" };
+  function applyFrame() {
+    card.setAttribute("data-fr", frCfg.on ? frCfg.style : "off");
+    if (frCfg.c) card.style.setProperty("--frc", frCfg.c); else card.style.removeProperty("--frc");
+    $("frOn").checked = frCfg.on; $("frStyle").value = frCfg.style;
+    $("frColor").value = frCfg.c || ($("tColor").value && tColor ? tColor : "#f4f4f4");
+  }
+  $("frOn").addEventListener("change", function () { frCfg.on = $("frOn").checked; applyFrame(); queueSave(); });
+  $("frStyle").addEventListener("change", function () { frCfg.style = $("frStyle").value; applyFrame(); queueSave(); });
+  $("frColor").addEventListener("input", function () { frCfg.c = $("frColor").value; applyFrame(); queueSave(); });
+  $("frAuto").addEventListener("click", function () { frCfg.c = ""; applyFrame(); queueSave(); });
   function applyDeco() {
     var d = $("tdeco"), m = d.parentNode;
     card.querySelector(".tserial").hidden = !dcCfg.serial;
@@ -1010,6 +1067,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     d.setAttribute("data-pos", dcCfg.pos);
     if (dcCfg.pos === "top") m.insertBefore(d, m.firstChild); else m.appendChild(d);
     card.querySelector(".tband").hidden = !dcCfg.band;
+    applyFrame(); applyStub();
     $("dcSerial").checked = dcCfg.serial; $("dcAdmit").checked = dcCfg.admit; $("dcBand").checked = dcCfg.band; $("dcPos").value = dcCfg.pos;
   }
   [["dcSerial", "serial"], ["dcAdmit", "admit"], ["dcBand", "band"]].forEach(function (x) {
