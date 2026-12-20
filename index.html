@@ -51,7 +51,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 .val { min-width: 3.2em; font-variant-numeric: tabular-nums; color: var(--fg); font-weight: 500; }
 .field input[type="range"] { width: 110px; }
 .field select { padding: 9px 10px; font-size: 13px; max-width: 170px; }
-.layout { display: grid; grid-template-columns: minmax(300px, 390px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.layout { display: grid; grid-template-columns: minmax(280px, 340px) minmax(0, 1fr); gap: 20px; align-items: start; }
 .side { position: sticky; top: 10px; max-height: calc(100vh - 20px); overflow-y: auto; padding: 2px 9px 12px; display: flex; flex-direction: column; gap: 14px; scrollbar-width: thin; }
 .stage { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
 .side .panels { grid-template-columns: minmax(0, 1fr); gap: 16px; }
@@ -170,13 +170,16 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 .card[data-edge="zig"] .tk::before, .card[data-edge="zig"] .tk::after, .card[data-edge="zig"] .sayw::before, .card[data-edge="zig"] .sayw::after { width: 0; height: 0; border-radius: 0; background: none; border: 12px solid transparent; }
 .card[data-edge="zig"] .tk::before, .card[data-edge="zig"] .sayw::before { left: 0; border-left-color: var(--paper); }
 .card[data-edge="zig"] .tk::after, .card[data-edge="zig"] .sayw::after { right: 0; border-right-color: var(--paper); }
+.card[data-edge="zig"] .hole { box-shadow: none; }
+.card[data-edge="zig"] .vl::before, .card[data-edge="zig"] .vl::after { width: 0; height: 0; margin-top: -8px; border-radius: 0; background: none !important; border: 8px solid transparent; }
+.card[data-edge="zig"] .vl::before { left: -2px; border-left-color: var(--paper); }
+.card[data-edge="zig"] .vl::after { right: -2px; border-right-color: var(--paper); }
 .hole { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: var(--paper); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2); }
 .perf i { display: none; }
 .photo {
   position: absolute; inset: 0; z-index: 1; display: block; margin: 0; padding: 0; border: 0;
   background-color: transparent; background-size: cover; background-position: center; cursor: pointer; color: var(--onhero);
 }
-.photo .ph { position: absolute; left: 14px; right: 14px; bottom: 18px; display: block; text-align: center; font-size: 12px; line-height: 1.5; opacity: 0.75; padding: 6px; border: 1px dashed currentColor; }
 .ttag { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .tagr {
   position: absolute; left: var(--tx, 50%); top: 50%; width: var(--sh, 300px); height: var(--sw, 240px);
@@ -193,15 +196,21 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 .ticket.has-photo .ttag { color: #fff; --tx: 62px; }
 .ticket.has-photo.flip .ttag { --tx: calc(100% - 62px); }
 .ticket.has-photo[data-to="rot"] .tagr { height: auto; }
+.tgrp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 6px; width: 100%; }
+.tgrp .tgl { grid-column: 1 / -1; }
+.tgrp select { min-width: 0; width: 100%; padding-left: 6px; padding-right: 4px; }
 .ticket.no-tag1 .tag1, .ticket.no-tag2 .tag2 { display: none; }
 .ticket.no-tag1 .tag2 { margin-top: 0; padding-top: 0; border-top: 0; }
 .ticket.no-tag1.no-tag2 .scrim, .ticket.no-scrim .scrim { display: none !important; }
 .ticket.has-photo.scr-light .ttag { color: #111; }
-.ticket[data-tp="bot"] .photo .ph { bottom: auto; top: 18px; }
 .ticket[data-to="rot"][data-tp="top"] .tagr { align-items: flex-end; text-align: end; }
 .ticket[data-to="rot"][data-tp="bot"] .tagr { align-items: flex-start; text-align: start; }
 .ticket[data-to="up"] .tagr { left: 0; top: 0; width: 100%; height: 100%; transform: none; padding: 40px 34px; }
 .ticket.has-photo[data-to="up"] .tagr { padding: 26px 22px; }
+.ticket[data-to="up"][data-ta="l"] .tagr { align-items: flex-start; }
+.ticket[data-to="up"][data-ta="r"] .tagr { align-items: flex-end; }
+.ticket[data-ta="l"] .tag1, .ticket[data-ta="l"] .tag2 { text-align: left; }
+.ticket[data-ta="r"] .tag1, .ticket[data-ta="r"] .tag2 { text-align: right; }
 .ticket[data-to="up"][data-tp="top"] .tagr { justify-content: flex-start; }
 .ticket[data-to="up"][data-tp="bot"] .tagr { justify-content: flex-end; }
 .ticket.has-photo[data-to="up"] .scrim { background: linear-gradient(to bottom, rgba(var(--scr, 0, 0, 0), 0) 26%, rgba(var(--scr, 0, 0, 0), 0.45) 50%, rgba(var(--scr, 0, 0, 0), 0) 74%); }
@@ -211,6 +220,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 .ticket.has-photo .tag2:empty { border-top-color: transparent; }
 .tframe { position: absolute; inset: 18px; z-index: 2; border: 1px dashed var(--tline); pointer-events: none; }
 .ticket.has-photo .tframe { display: none; }
+.card[data-edge="zig"] .tframe { display: none; }
 .ticket .add { margin-top: 14px; align-self: flex-start; color: var(--onhero); border-color: currentColor; }
 
 /* quote strip */
@@ -225,7 +235,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 .tk::before, .tk::after { content: ""; position: absolute; top: 34px; z-index: 2; width: 24px; height: 24px; border-radius: 50%; background: var(--paper); }
 .tk::before { left: -12px; }
 .tk::after { right: -12px; }
-.sec-h { display: block; height: 46px; padding: 0 26px; line-height: 46px; font-family: var(--fsec, var(--disp)); font-size: var(--secs, calc(16px * var(--fs))); font-weight: 600; border-bottom: 2px dashed var(--panel); }
+.sec-h { display: block; height: 46px; padding: 0 26px; line-height: 46px; font-family: var(--body); font-size: var(--secs, calc(16px * var(--fs))); font-weight: 600; border-bottom: 2px dashed var(--panel); }
 .tk-b { padding: 8px 26px 22px; }
 .item { position: relative; }
 .item.drag { opacity: 0.55; }
@@ -320,12 +330,14 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
         <label class="field" for="tg2Show"><input id="tg2Show" type="checkbox"> 부제목 표시</label>
         <label class="field" for="scrOn"><input id="scrOn" type="checkbox" checked> 그라데이션</label>
         <label class="field" for="scrColor">그라데이션 색 <input id="scrColor" type="color" value="#000000"></label>
-        <span class="field">이미지 없을 때
+        <span class="field tgrp"><span class="tgl">이미지 없을 때</span>
           <select id="tnO" aria-label="이미지 없을 때 방향"><option value="rot">90도 눕힘</option><option value="up">바르게</option></select>
-          <select id="tnP" aria-label="이미지 없을 때 위치"><option value="top">상단</option><option value="mid">중앙</option><option value="bot">하단</option></select></span>
-        <span class="field">이미지 있을 때
+          <select id="tnP" aria-label="이미지 없을 때 위치"><option value="top">상단</option><option value="mid">중앙</option><option value="bot">하단</option></select>
+          <select id="tnA" aria-label="이미지 없을 때 정렬"><option value="c">가운데</option><option value="l">왼쪽</option><option value="r">오른쪽</option></select></span>
+        <span class="field tgrp"><span class="tgl">이미지 있을 때</span>
           <select id="tpO" aria-label="이미지 있을 때 방향"><option value="rot">90도 눕힘</option><option value="up">바르게</option></select>
-          <select id="tpP" aria-label="이미지 있을 때 위치"><option value="top">상단</option><option value="mid">중앙</option><option value="bot">하단</option></select></span>
+          <select id="tpP" aria-label="이미지 있을 때 위치"><option value="top">상단</option><option value="mid">중앙</option><option value="bot">하단</option></select>
+          <select id="tpA" aria-label="이미지 있을 때 정렬"><option value="c">가운데</option><option value="l">왼쪽</option><option value="r">오른쪽</option></select></span>
       </div>
     </section>
     <section class="pn wide">
@@ -334,7 +346,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
         <div class="frow"><span class="fl">이름</span><select id="dispFont" aria-label="이름 글꼴"></select><input id="nameSize" type="range" min="18" max="68" step="1" value="44" aria-label="이름 크기"><output class="val" id="nameSizeV">44pt</output></div>
         <div class="frow"><span class="fl">작품명</span><select id="tgFont" aria-label="작품명 글꼴"></select><input id="tagSize" type="range" min="8" max="36" step="1" value="21" aria-label="작품명 크기"><output class="val" id="tagSizeV">21pt</output></div>
         <div class="frow"><span class="fl">한마디</span><select id="sayFont" aria-label="한마디 글꼴"></select><input id="saySize" type="range" min="8" max="30" step="1" value="15" aria-label="한마디 크기"><output class="val" id="saySizeV">13pt</output></div>
-        <div class="frow"><span class="fl">칸 제목</span><select id="secFont" aria-label="연표와 설정 칸 제목 글꼴"></select><input id="secSize" type="range" min="8" max="30" step="1" value="14" aria-label="칸 제목 크기"><output class="val" id="secSizeV">14pt</output></div>
+        <div class="frow"><span class="fl">칸 제목</span><input id="secSize" type="range" min="8" max="30" step="1" value="14" aria-label="칸 제목 크기"><output class="val" id="secSizeV">14pt</output></div>
         <div class="frow"><span class="fl">본문</span><select id="bodyFont" aria-label="본문 글꼴"></select><input id="textSize" type="range" min="8" max="20" step="1" value="13" aria-label="본문 크기"><output class="val" id="textSizeV">11pt</output></div>
       </div>
     </section>
@@ -410,7 +422,6 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
           <div class="perf" id="perf"></div>
           <div class="tframe"></div>
           <button class="photo" id="photo" type="button" aria-label="이미지 바꾸기">
-            <span class="ph" data-html2canvas-ignore>빈 곳을 눌러<br>이미지 넣기</span>
           </button>
           <div class="scrim"></div>
           <div class="ttag">
@@ -461,7 +472,8 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   var KEY = "profile-card-v10";
   var FONTGROUPS = [
     { c: "명조체", f: [{ n: "Noto Serif KR", w: "400;600;700", g: "serif" }, { n: "Nanum Myeongjo", w: "400;700", g: "serif" }, { n: "Gowun Batang", w: "400;700", g: "serif" }, { n: "Hahmlet", w: "400;700", g: "serif" }, { n: "Song Myung", w: "400", g: "serif" }, { n: "Diphylleia", w: "400", g: "serif" }] },
-    { c: "고딕체", f: [{ n: "Noto Sans KR", w: "400;500;700", g: "sans-serif" }, { n: "Nanum Gothic", w: "400;700", g: "sans-serif" }, { n: "Gowun Dodum", w: "400", g: "sans-serif" }, { n: "IBM Plex Sans KR", w: "400;500;700", g: "sans-serif" }, { n: "Gothic A1", w: "400;700", g: "sans-serif" }, { n: "Nanum Gothic Coding", w: "400;700", g: "monospace" }, { n: "Orbit", w: "400", g: "sans-serif" }] },
+    { c: "고딕체", f: [{ n: "Noto Sans KR", w: "400;500;700", g: "sans-serif" }, { n: "Nanum Gothic", w: "400;700", g: "sans-serif" }, { n: "Gowun Dodum", w: "400", g: "sans-serif" }, { n: "IBM Plex Sans KR", w: "400;500;700", g: "sans-serif" }, { n: "Gothic A1", w: "400;700", g: "sans-serif" }, { n: "Orbit", w: "400", g: "sans-serif" }] },
+    { c: "타자기체", f: [{ n: "Special Elite", w: "400", g: "monospace", fb: "Nanum Gothic Coding" }, { n: "Courier Prime", w: "400;700", g: "monospace", fb: "Nanum Gothic Coding" }, { n: "Cutive Mono", w: "400", g: "monospace", fb: "Nanum Gothic Coding" }, { n: "IBM Plex Mono", w: "400;500;700", g: "monospace", fb: "Nanum Gothic Coding" }, { n: "Nanum Gothic Coding", w: "400;700", g: "monospace" }] },
     { c: "개성체", f: [{ n: "Black Han Sans", w: "400", g: "sans-serif" }, { n: "Do Hyeon", w: "400", g: "sans-serif" }, { n: "Jua", w: "400", g: "sans-serif" }, { n: "Gasoek One", w: "400", g: "sans-serif" }, { n: "Gugi", w: "400", g: "sans-serif" }, { n: "Stylish", w: "400", g: "sans-serif" }, { n: "Yeon Sung", w: "400", g: "cursive" }, { n: "Cute Font", w: "400", g: "cursive" }, { n: "Bagel Fat One", w: "400", g: "sans-serif" }, { n: "Moirai One", w: "400", g: "sans-serif" }, { n: "Dongle", w: "400;700", g: "sans-serif" }, { n: "Sunflower", w: "500;700", g: "sans-serif" }] },
     { c: "손글씨체", f: [{ n: "Nanum Pen Script", w: "400", g: "cursive" }, { n: "Nanum Brush Script", w: "400", g: "cursive" }, { n: "Gaegu", w: "400;700", g: "cursive" }, { n: "Gamja Flower", w: "400", g: "cursive" }, { n: "Poor Story", w: "400", g: "cursive" }, { n: "Single Day", w: "400", g: "cursive" }, { n: "Hi Melody", w: "400", g: "cursive" }, { n: "Dokdo", w: "400", g: "cursive" }, { n: "East Sea Dokdo", w: "400", g: "cursive" }, { n: "Kirang Haerang", w: "400", g: "cursive" }, { n: "Black And White Picture", w: "400", g: "sans-serif" }] }
   ];
@@ -492,8 +504,10 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 
   function setStatus(t) { statusEl.textContent = t || ""; }
   function fontByName(n) { for (var i = 0; i < FONTS.length; i++) if (FONTS[i].n === n) return FONTS[i]; return FONTS[0]; }
+  function fbOf(f) { return f.fb || "Noto Sans KR"; }
   function loadFont(n) {
     var f = fontByName(n);
+    if (f.fb) loadFont(f.fb);
     if (fontLinks[f.n]) return;
     fontLinks[f.n] = true;
     var l = document.createElement("link");
@@ -504,11 +518,11 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   function applyFont(kind, n) {
     var f = fontByName(n);
     loadFont(f.n);
-    card.style.setProperty(kind === "disp" ? "--disp" : "--body", '"' + f.n + '", "Noto Sans KR", ' + f.g);
+    card.style.setProperty(kind === "disp" ? "--disp" : "--body", '"' + f.n + '", "' + fbOf(f) + '", ' + f.g);
     (kind === "disp" ? dispSel : bodySel).value = f.n;
   }
   FONTGROUPS.forEach(function (g) {
-    [dispSel, bodySel, $("tgFont"), $("sayFont"), $("secFont")].forEach(function (sel) {
+    [dispSel, bodySel, $("tgFont"), $("sayFont")].forEach(function (sel) {
       var og = document.createElement("optgroup"); og.label = g.c;
       g.f.forEach(function (f) { var o = document.createElement("option"); o.value = f.n; o.textContent = f.n; og.appendChild(o); });
       sel.appendChild(og);
@@ -700,30 +714,29 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     });
   }
 
-  var tagCfg = { noO: "up", noP: "top", phO: "up", phP: "top", font: "", show1: true, show2: false };
+  var tagCfg = { noO: "up", noP: "top", noA: "c", phO: "up", phP: "top", phA: "c", font: "", show1: true, show2: false };
   function pickOr(v, list, d) { return list.indexOf(v) >= 0 ? v : d; }
   function applyTag() {
     var ph = ticket.classList.contains("has-photo");
     ticket.setAttribute("data-to", ph ? tagCfg.phO : tagCfg.noO);
     ticket.setAttribute("data-tp", ph ? tagCfg.phP : tagCfg.noP);
+    ticket.setAttribute("data-ta", ph ? tagCfg.phA : tagCfg.noA);
     ticket.classList.toggle("no-tag1", !tagCfg.show1); ticket.classList.toggle("no-tag2", !tagCfg.show2);
     $("tgShow").checked = tagCfg.show1; $("tg2Show").checked = tagCfg.show2;
-    $("tnO").value = tagCfg.noO; $("tnP").value = tagCfg.noP; $("tpO").value = tagCfg.phO; $("tpP").value = tagCfg.phP;
+    $("tnO").value = tagCfg.noO; $("tnP").value = tagCfg.noP; $("tpO").value = tagCfg.phO; $("tpP").value = tagCfg.phP; $("tnA").value = tagCfg.noA; $("tpA").value = tagCfg.phA;
   }
   function setVarFont(cssVar, sel, n) {
     var f = fontByName(n);
     loadFont(f.n);
-    card.style.setProperty(cssVar, '"' + f.n + '", "Noto Sans KR", ' + f.g);
+    card.style.setProperty(cssVar, '"' + f.n + '", "' + fbOf(f) + '", ' + f.g);
     sel.value = f.n;
     return f.n;
   }
   function setTagFont(n) { tagCfg.font = setVarFont("--tagf", $("tgFont"), n); }
-  function setSecFont(n) { setVarFont("--fsec", $("secFont"), n); }
   function setSecSize(v) { v = Math.round(Number(v)) || 14; card.style.setProperty("--secs", v + "pt"); $("secSize").value = v; $("secSizeV").textContent = v + "pt"; }
-  $("secFont").addEventListener("change", function () { setSecFont($("secFont").value); queueSave(); setTimeout(layout, 400); });
   $("secSize").addEventListener("input", function () { setSecSize($("secSize").value); layout(); queueSave(); });
   function setSayFont(n) { setVarFont("--fsay", $("sayFont"), n); }
-  [["tnO", "noO"], ["tnP", "noP"], ["tpO", "phO"], ["tpP", "phP"]].forEach(function (x) {
+  [["tnO", "noO"], ["tnP", "noP"], ["tnA", "noA"], ["tpO", "phO"], ["tpP", "phP"], ["tpA", "phA"]].forEach(function (x) {
     $(x[0]).addEventListener("change", function () { tagCfg[x[1]] = $(x[0]).value; applyTag(); layout(); queueSave(); });
   });
   $("tgShow").addEventListener("change", function () { tagCfg.show1 = $("tgShow").checked; applyTag(); layout(); queueSave(); });
@@ -744,7 +757,6 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   function showPhoto(url) {
     photoData = url || "";
     photo.style.backgroundImage = url ? "url(" + url + ")" : "";
-    photo.querySelector(".ph").hidden = !!url;
     ticket.classList.toggle("has-photo", !!url);
     applyTag();
     $("cropBtn").disabled = !url; $("delPhotoBtn").disabled = !url;
@@ -816,7 +828,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
       f: f, info: readList(infoBox), tickets: readTickets(),
       hero: baseCol().hero, nameColor: baseCol().nameColor, tColor: baseCol().tColor, inkColor: baseCol().inkColor, bgColor: baseCol().bgColor, pnColor: baseCol().pnColor,
       colSplit: colSplit ? 1 : 0, colPriv: colSplit ? (colView === "private" ? snapCol() : colPriv) : null,
-      tagShow: tagCfg.show1 ? 1 : 0, tag2Show: tagCfg.show2 ? 1 : 0, tagNoO: tagCfg.noO, tagNoP: tagCfg.noP, tagPhO: tagCfg.phO, tagPhP: tagCfg.phP, tagFont: tagCfg.font, nsPt: Number(nsIn.value), ssPt: Number(ssIn.value), sayFont: $("sayFont").value, secFont: $("secFont").value, secPt: Number($("secSize").value), tsPt: Number(tsIn.value), fsPt: Number(fsIn.value), side: sideSel.value,
+      tagShow: tagCfg.show1 ? 1 : 0, tag2Show: tagCfg.show2 ? 1 : 0, tagNoO: tagCfg.noO, tagNoP: tagCfg.noP, tagNoA: tagCfg.noA, tagPhA: tagCfg.phA, tagPhO: tagCfg.phO, tagPhP: tagCfg.phP, tagFont: tagCfg.font, nsPt: Number(nsIn.value), ssPt: Number(ssIn.value), sayFont: $("sayFont").value, secPt: Number($("secSize").value), tsPt: Number(tsIn.value), fsPt: Number(fsIn.value), side: sideSel.value,
       disp: dispSel.value, body: bodySel.value, photo: photoPriv, photoPub: photoPub, origPriv: origPriv, origPub: origPub, photoSplit: photoSplit ? 1 : 0, perfStyle: perfStyle, edgeStyle: edgeStyle, scrOn: scrCfg.on ? 1 : 0, scrColor: scrCfg.c, dcSerial: dcCfg.serial ? 1 : 0, dcAdmit: dcCfg.admit ? 1 : 0, dcBand: dcCfg.band ? 1 : 0, dcPos: dcCfg.pos, stickers: readStickers(), view: card.getAttribute("data-view")
     };
   }
@@ -861,11 +873,12 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     var oldTag = s.tagShow == null;
     tagCfg.noO = oldTag ? "up" : pickOr(s.tagNoO, ["rot", "up"], "up"); tagCfg.noP = oldTag ? "top" : pickOr(s.tagNoP, ["top", "mid", "bot"], "top");
     tagCfg.phO = oldTag ? "up" : pickOr(s.tagPhO, ["rot", "up"], "up"); tagCfg.phP = oldTag ? "top" : pickOr(s.tagPhP, ["top", "mid", "bot"], "top");
+    tagCfg.noA = pickOr(s.tagNoA, ["c", "l", "r"], "c"); tagCfg.phA = pickOr(s.tagPhA, ["c", "l", "r"], "c");
     tagCfg.show1 = oldTag ? true : !!s.tagShow;
     tagCfg.show2 = s.tag2Show != null ? !!s.tag2Show : false;
     setTagFont(s.tagFont || s.disp || DEF.disp);
     setSayFont(s.sayFont || s.disp || DEF.disp);
-    setSecFont(s.secFont || s.disp || DEF.disp); setSecSize(s.secPt);
+    setSecSize(s.secPt);
     setSs(s.ssPt);
     var okImg = function (v) { return typeof v === "string" && v.indexOf("data:image/") === 0 ? v : ""; };
     photoPriv = okImg(s.photo); photoPub = okImg(s.photoPub); photoSplit = !!s.photoSplit;
@@ -1336,7 +1349,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   });
   function openFile() { photoInput.click(); }
   function cropCurrent() {
-    if (!photoData) { openFile(); return; }
+    if (!photoData) return;
     var img = new Image(), o = curSlot() === "pub" ? origPub : origPriv;
     img.onload = function () { if (o) openCrop(img, o.src, o); else openCrop(img); };
     img.src = o ? o.src : photoData;
@@ -1408,7 +1421,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     busy = true; setStatus("이미지를 만드는 중이에요…");
     var active = document.activeElement; if (active && active.blur) active.blur();
     var sample = "가나다라 ABC abc 123";
-    var loads = [dispSel.value, bodySel.value, $("tgFont").value, $("sayFont").value, $("secFont").value].map(function (n) {
+    var loads = [dispSel.value, bodySel.value, $("tgFont").value, $("sayFont").value].reduce(function (a, n) { a.push(n); var fb = fontByName(n).fb; if (fb) a.push(fb); return a; }, []).map(function (n) {
       loadFont(n);
       return document.fonts && document.fonts.load ? document.fonts.load('700 16px "' + n + '"', sample).catch(function () {}) : Promise.resolve();
     });
