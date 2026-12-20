@@ -225,7 +225,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 .tk::before, .tk::after { content: ""; position: absolute; top: 34px; z-index: 2; width: 24px; height: 24px; border-radius: 50%; background: var(--paper); }
 .tk::before { left: -12px; }
 .tk::after { right: -12px; }
-.sec-h { display: block; height: 46px; padding: 0 26px; line-height: 46px; font-family: var(--disp); font-size: calc(16px * var(--fs)); font-weight: 600; border-bottom: 2px dashed var(--panel); }
+.sec-h { display: block; height: 46px; padding: 0 26px; line-height: 46px; font-family: var(--fsec, var(--disp)); font-size: var(--secs, calc(16px * var(--fs))); font-weight: 600; border-bottom: 2px dashed var(--panel); }
 .tk-b { padding: 8px 26px 22px; }
 .item { position: relative; }
 .item.drag { opacity: 0.55; }
@@ -236,7 +236,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 .trow.first.last::before { display: none; }
 .dot { position: absolute; left: 0; top: 17px; width: 18px; height: 18px; border-radius: 50%; background: var(--panel); border: 4px solid var(--hero); }
 .date { grid-column: 2; display: flex; flex-direction: column; padding-top: 2px; }
-.date .d { font-weight: 700; color: var(--hero); }
+.date .d { font-weight: 700; color: var(--ink); }
 .date .a { font-size: calc(12px * var(--fs)); color: var(--mute); }
 .evw { grid-column: 3; min-width: 0; padding-top: 2px; }
 .ev { font-weight: 500; line-height: 1.6; }
@@ -334,6 +334,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
         <div class="frow"><span class="fl">이름</span><select id="dispFont" aria-label="이름 글꼴"></select><input id="nameSize" type="range" min="18" max="68" step="1" value="44" aria-label="이름 크기"><output class="val" id="nameSizeV">44pt</output></div>
         <div class="frow"><span class="fl">작품명</span><select id="tgFont" aria-label="작품명 글꼴"></select><input id="tagSize" type="range" min="8" max="36" step="1" value="21" aria-label="작품명 크기"><output class="val" id="tagSizeV">21pt</output></div>
         <div class="frow"><span class="fl">한마디</span><select id="sayFont" aria-label="한마디 글꼴"></select><input id="saySize" type="range" min="8" max="30" step="1" value="15" aria-label="한마디 크기"><output class="val" id="saySizeV">13pt</output></div>
+        <div class="frow"><span class="fl">칸 제목</span><select id="secFont" aria-label="연표와 설정 칸 제목 글꼴"></select><input id="secSize" type="range" min="8" max="30" step="1" value="14" aria-label="칸 제목 크기"><output class="val" id="secSizeV">14pt</output></div>
         <div class="frow"><span class="fl">본문</span><select id="bodyFont" aria-label="본문 글꼴"></select><input id="textSize" type="range" min="8" max="20" step="1" value="13" aria-label="본문 크기"><output class="val" id="textSizeV">11pt</output></div>
       </div>
     </section>
@@ -507,7 +508,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     (kind === "disp" ? dispSel : bodySel).value = f.n;
   }
   FONTGROUPS.forEach(function (g) {
-    [dispSel, bodySel, $("tgFont"), $("sayFont")].forEach(function (sel) {
+    [dispSel, bodySel, $("tgFont"), $("sayFont"), $("secFont")].forEach(function (sel) {
       var og = document.createElement("optgroup"); og.label = g.c;
       g.f.forEach(function (f) { var o = document.createElement("option"); o.value = f.n; o.textContent = f.n; og.appendChild(o); });
       sel.appendChild(og);
@@ -717,6 +718,10 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     return f.n;
   }
   function setTagFont(n) { tagCfg.font = setVarFont("--tagf", $("tgFont"), n); }
+  function setSecFont(n) { setVarFont("--fsec", $("secFont"), n); }
+  function setSecSize(v) { v = Math.round(Number(v)) || 14; card.style.setProperty("--secs", v + "pt"); $("secSize").value = v; $("secSizeV").textContent = v + "pt"; }
+  $("secFont").addEventListener("change", function () { setSecFont($("secFont").value); queueSave(); setTimeout(layout, 400); });
+  $("secSize").addEventListener("input", function () { setSecSize($("secSize").value); layout(); queueSave(); });
   function setSayFont(n) { setVarFont("--fsay", $("sayFont"), n); }
   [["tnO", "noO"], ["tnP", "noP"], ["tpO", "phO"], ["tpP", "phP"]].forEach(function (x) {
     $(x[0]).addEventListener("change", function () { tagCfg[x[1]] = $(x[0]).value; applyTag(); layout(); queueSave(); });
@@ -811,7 +816,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
       f: f, info: readList(infoBox), tickets: readTickets(),
       hero: baseCol().hero, nameColor: baseCol().nameColor, tColor: baseCol().tColor, inkColor: baseCol().inkColor, bgColor: baseCol().bgColor, pnColor: baseCol().pnColor,
       colSplit: colSplit ? 1 : 0, colPriv: colSplit ? (colView === "private" ? snapCol() : colPriv) : null,
-      tagShow: tagCfg.show1 ? 1 : 0, tag2Show: tagCfg.show2 ? 1 : 0, tagNoO: tagCfg.noO, tagNoP: tagCfg.noP, tagPhO: tagCfg.phO, tagPhP: tagCfg.phP, tagFont: tagCfg.font, nsPt: Number(nsIn.value), ssPt: Number(ssIn.value), sayFont: $("sayFont").value, tsPt: Number(tsIn.value), fsPt: Number(fsIn.value), side: sideSel.value,
+      tagShow: tagCfg.show1 ? 1 : 0, tag2Show: tagCfg.show2 ? 1 : 0, tagNoO: tagCfg.noO, tagNoP: tagCfg.noP, tagPhO: tagCfg.phO, tagPhP: tagCfg.phP, tagFont: tagCfg.font, nsPt: Number(nsIn.value), ssPt: Number(ssIn.value), sayFont: $("sayFont").value, secFont: $("secFont").value, secPt: Number($("secSize").value), tsPt: Number(tsIn.value), fsPt: Number(fsIn.value), side: sideSel.value,
       disp: dispSel.value, body: bodySel.value, photo: photoPriv, photoPub: photoPub, origPriv: origPriv, origPub: origPub, photoSplit: photoSplit ? 1 : 0, perfStyle: perfStyle, edgeStyle: edgeStyle, scrOn: scrCfg.on ? 1 : 0, scrColor: scrCfg.c, dcSerial: dcCfg.serial ? 1 : 0, dcAdmit: dcCfg.admit ? 1 : 0, dcBand: dcCfg.band ? 1 : 0, dcPos: dcCfg.pos, stickers: readStickers(), view: card.getAttribute("data-view")
     };
   }
@@ -860,6 +865,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     tagCfg.show2 = s.tag2Show != null ? !!s.tag2Show : false;
     setTagFont(s.tagFont || s.disp || DEF.disp);
     setSayFont(s.sayFont || s.disp || DEF.disp);
+    setSecFont(s.secFont || s.disp || DEF.disp); setSecSize(s.secPt);
     setSs(s.ssPt);
     var okImg = function (v) { return typeof v === "string" && v.indexOf("data:image/") === 0 ? v : ""; };
     photoPriv = okImg(s.photo); photoPub = okImg(s.photoPub); photoSplit = !!s.photoSplit;
@@ -1402,7 +1408,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     busy = true; setStatus("이미지를 만드는 중이에요…");
     var active = document.activeElement; if (active && active.blur) active.blur();
     var sample = "가나다라 ABC abc 123";
-    var loads = [dispSel.value, bodySel.value, $("tgFont").value, $("sayFont").value].map(function (n) {
+    var loads = [dispSel.value, bodySel.value, $("tgFont").value, $("sayFont").value, $("secFont").value].map(function (n) {
       loadFont(n);
       return document.fonts && document.fonts.load ? document.fonts.load('700 16px "' + n + '"', sample).catch(function () {}) : Promise.resolve();
     });
