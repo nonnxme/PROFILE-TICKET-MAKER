@@ -1300,11 +1300,32 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   var masoRo = null;
   function masonry() {
     var np = card.getAttribute("data-pack") !== "pack";
-    Array.prototype.forEach.call(panel.children, function (k) {
-      if (np) { k.style.gridRowEnd = ""; return; }
-      k.style.gridRowEnd = "span " + (Math.ceil(k.offsetHeight) + 18);
-      if (masoRo && !k._mo) { k._mo = 1; masoRo.observe(k); }
+    var kids = Array.prototype.slice.call(panel.children);
+    kids.forEach(function (k) { k.style.minHeight = ""; });
+    function spans() {
+      kids.forEach(function (k) {
+        if (np) { k.style.gridRowEnd = ""; return; }
+        k.style.gridRowEnd = "span " + (Math.ceil(k.offsetHeight) + 18);
+        if (masoRo && !k._mo) { k._mo = 1; masoRo.observe(k); }
+      });
+    }
+    spans();
+    if (np) return;
+    /* sections that start on the same line and differ only slightly in height are made equal */
+    var groups = {};
+    kids.forEach(function (k) {
+      if (k.getAttribute("data-w") === "f") return;
+      var t = Math.round(k.getBoundingClientRect().top / Math.max(0.1, cardScale()));
+      var key = Math.round(t / 4);
+      (groups[key] = groups[key] || []).push(k);
     });
+    var changed = false;
+    Object.keys(groups).forEach(function (g) {
+      var a = groups[g]; if (a.length < 2) return;
+      var hs = a.map(function (k) { return k.offsetHeight; }), mx = Math.max.apply(null, hs), mn = Math.min.apply(null, hs);
+      if (mx - mn > 0 && mx - mn <= 48) { a.forEach(function (k) { k.style.minHeight = mx + "px"; }); changed = true; }
+    });
+    if (changed) spans();
   }
   function layout() {
     masonry();
