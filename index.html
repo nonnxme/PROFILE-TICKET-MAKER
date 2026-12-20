@@ -85,9 +85,9 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 .frow input[type="range"] { flex: 2 1 140px; min-width: 0; accent-color: var(--ticket); }
 .frow .val { text-align: right; }
 .crow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; width: 100%; }
-.cgrid { align-items: start; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 6px; }
-.cc { display: flex; flex-direction: row; flex-wrap: nowrap; align-items: flex-end; gap: 4px; min-width: 0; }
-.cc .field { flex-direction: column; align-items: flex-start; gap: 3px; }
+.cgrid { align-items: center; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; }
+.cc { display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 6px; min-width: 0; }
+.cc .field { flex-direction: row; align-items: center; gap: 8px; }
 .cc .btn.mini { padding: 4px 6px; min-height: 0; font-size: 11px; }
 .crow + .crow { padding-top: 12px; border-top: 1px dashed var(--line); }
 @media (max-width: 720px) { .panels { grid-template-columns: minmax(0, 1fr); } }
@@ -260,6 +260,10 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 .tk::before, .tk::after { content: ""; position: absolute; top: 34px; z-index: 2; width: 24px; height: 24px; border-radius: 50%; background: var(--paper); }
 .tk::before { left: -12px; }
 .tk::after { right: -12px; }
+.card[data-notitle] .sec-h { display: none; }
+.card[data-notitle] .sec > .addn { width: auto; top: -13px; left: auto; right: 14px; background: var(--panel); color: var(--ink); border-color: var(--mute); }
+.card[data-notitle] .sec > .badge { top: 10px; background: var(--hero); color: var(--onhero); }
+.card[data-notitle] .tk.sec { background: var(--panel); }
 .sec-h { display: block; height: 46px; padding: 0 26px; line-height: 46px; font-family: var(--secf, var(--body)); font-size: var(--secs, calc(16px * var(--fs))); font-weight: 600; border-bottom: 2px dashed var(--panel); }
 .tk-b { padding: 8px 26px 22px; }
 .item { position: relative; }
@@ -283,7 +287,9 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 .add { margin-top: 10px; font: 500 12px/1 var(--body); color: var(--hero); background: transparent; border: 1px dashed var(--hero); border-radius: 6px; padding: 8px 12px; cursor: pointer; }
 .badge { display: none; position: absolute; right: 0; top: 4px; font: 500 11px/1 var(--body); padding: 4px 8px; border-radius: 999px; background: var(--hero); color: var(--onhero); }
 .card[data-view="private"] .item[data-p="0"] > .badge { display: block; }
-.panel { margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 26px; align-items: stretch; }
+.card[data-pack="stretch"] .panel, .card[data-pack="free"] .panel { grid-auto-rows: auto; row-gap: 18px; margin-bottom: 0; }
+.card[data-pack="stretch"] .panel { align-items: stretch; }
+.panel { margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 26px; grid-auto-rows: 1px; margin-bottom: -18px; align-items: start; }
 .panel > .sec { margin: 0; display: flex; flex-direction: column; }
 .panel > .sec[data-w="f"] { grid-column: 1 / -1; }
 .sec > .tk-b { flex: 1; }
@@ -388,6 +394,8 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
       <div class="pn-b">
         <div class="frow"><span class="fl">글자</span><select id="bodyFont" aria-label="본문 글꼴"></select><input id="textSize" type="range" min="8" max="20" step="1" value="13" aria-label="본문 크기"><output class="val" id="textSizeV">11pt</output></div>
         <div class="frow"><span class="fl">칸 제목</span><select id="secFont" aria-label="칸 제목 글꼴"></select><input id="secSize" type="range" min="8" max="30" step="1" value="14" aria-label="칸 제목 크기"><output class="val" id="secSizeV">14pt</output></div>
+        <div class="frow"><span class="fl">본문 배치</span><select id="packMode" aria-label="본문 배치"><option value="pack">여백 없이 배치</option><option value="free">여백 있게 배치</option><option value="stretch">본문 여백 늘리기</option></select></div>
+        <label class="field" for="secOn" hidden><input id="secOn" type="checkbox" checked> 칸 제목 표시</label>
         <div hidden>
         <label class="field" for="txSplitSec"><input id="txSplitSec" type="checkbox"> 공개/비공개 따로 설정</label>
         <p class="pn-hint" id="txWhichSec" hidden></p>
@@ -404,8 +412,8 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
         <h3 class="dgh">배경</h3>
         <div class="crow cgrid">
           <span class="cc"><label class="field" for="heroColor">티켓 <input id="heroColor" type="color" value="#343434"></label></span>
-          <span class="cc"><label class="field" for="stubColor">타이틀 <input id="stubColor" type="color" value="#343434"></label><button class="btn mini" id="stubAuto" type="button">자동</button></span>
           <span class="cc"><label class="field" for="pnColor">본문 <input id="pnColor" type="color" value="#fafafa"></label><button class="btn mini" id="pnAuto" type="button">자동</button></span>
+          <span class="cc"><label class="field" for="stubColor">타이틀 <input id="stubColor" type="color" value="#343434"></label><button class="btn mini" id="stubAuto" type="button">자동</button></span>
           <span class="cc"><label class="field" for="bgColor">전체 <input id="bgColor" type="color" value="#f4f4f4"></label><button class="btn mini" id="bgAuto" type="button">자동</button></span>
         </div>
         <h3 class="dgh">글자</h3>
@@ -884,6 +892,10 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     return o;
   }
   function setSay(on) { var e = card.querySelector(".sayw"); if (on) e.removeAttribute("data-off"); else e.setAttribute("data-off", ""); $("sayOn").checked = on; layout(); }
+  function setPack(m) { m = m === "stretch" || m === "free" ? m : "pack"; card.setAttribute("data-pack", m); $("packMode").value = m; layout(); }
+  $("packMode").addEventListener("change", function () { setPack($("packMode").value); queueSave(); });
+  function setSecOn(on) { if (on) card.removeAttribute("data-notitle"); else card.setAttribute("data-notitle", ""); $("secOn").checked = on; layout(); }
+  $("secOn").addEventListener("change", function () { setSecOn($("secOn").checked); queueSave(); });
   $("sayOn").addEventListener("change", function () { setSay($("sayOn").checked); queueSave(); });
   function setView(v) {
     swapTx(v);
@@ -927,7 +939,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
       hero: baseCol().hero, nameColor: baseCol().nameColor, tColor: baseCol().tColor, inkColor: baseCol().inkColor, bgColor: baseCol().bgColor, pnColor: baseCol().pnColor,
       colSplit: colSplit ? 1 : 0, colPriv: colSplit ? (colView === "private" ? snapCol() : colPriv) : null,
       secFont: $("secFont").value, tagShow: tagCfg.show1 ? 1 : 0, tag2Show: tagCfg.show2 ? 1 : 0, tagNoO: tagCfg.noO, tagNoP: tagCfg.noP, tagNoA: tagCfg.noA, tagPhA: tagCfg.phA, tagPhO: tagCfg.phO, tagPhP: tagCfg.phP, tagFont: tagCfg.font, nsPt: Number(nsIn.value), ssPt: Number(ssIn.value), sayFont: $("sayFont").value, secPt: Number($("secSize").value), tsPt: Number(tsIn.value), fsPt: Number(fsIn.value), side: sideSel.value,
-      disp: dispSel.value, body: bodySel.value, photo: photoPriv, photoPub: photoPub, origPriv: origPriv, origPub: origPub, photoSplit: photoSplit ? 1 : 0, perfStyle: perfStyle, edgeStyle: edgeStyle, scrOn: scrCfg.on ? 1 : 0, scrColor: scrCfg.c, dcSerial: dcCfg.serial ? 1 : 0, dcAdmit: dcCfg.admit ? 1 : 0, dcBand: dcCfg.band ? 1 : 0, dcPos: dcCfg.pos, frOn: frCfg.on ? 1 : 0, frStyle: frCfg.style, frC: frCfg.c, stubC: baseCol().stubC, titleC: baseCol().titleC, sayC: baseCol().sayC, sayOn: card.querySelector(".sayw").hasAttribute("data-off") ? 0 : 1, txSp: (txSp.nm ? "n" : "") + (txSp.sy ? "s" : "") + (txSp.sec ? "t" : ""), txPub: txPack("public"), txPriv: txPack("private"), order: blkOrder.join(), stickers: readStickers(), view: card.getAttribute("data-view")
+      disp: dispSel.value, body: bodySel.value, photo: photoPriv, photoPub: photoPub, origPriv: origPriv, origPub: origPub, photoSplit: photoSplit ? 1 : 0, perfStyle: perfStyle, edgeStyle: edgeStyle, scrOn: scrCfg.on ? 1 : 0, scrColor: scrCfg.c, dcSerial: dcCfg.serial ? 1 : 0, dcAdmit: dcCfg.admit ? 1 : 0, dcBand: dcCfg.band ? 1 : 0, dcPos: dcCfg.pos, frOn: frCfg.on ? 1 : 0, frStyle: frCfg.style, frC: frCfg.c, stubC: baseCol().stubC, titleC: baseCol().titleC, sayC: baseCol().sayC, pack: card.getAttribute("data-pack") || "pack", sayOn: card.querySelector(".sayw").hasAttribute("data-off") ? 0 : 1, txSp: (txSp.nm ? "n" : "") + (txSp.sy ? "s" : "") + (txSp.sec ? "t" : ""), txPub: txPack("public"), txPriv: txPack("private"), order: blkOrder.join(), stickers: readStickers(), view: card.getAttribute("data-view")
     };
   }
   function hexOr(v) { return /^#[0-9a-f]{6}$/i.test(v || "") ? v : ""; }
@@ -993,7 +1005,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     dcCfg.pos = s.dcPos === "top" ? "top" : "bot";
     frCfg.on = s.frOn == null ? true : !!s.frOn; frCfg.style = ["solid","dot","dbl","round","corner"].indexOf(s.frStyle) >= 0 ? s.frStyle : "dash"; frCfg.c = hexOr(s.frC) || "";
     (function () { var o = typeof s.order === "string" ? s.order.split(",") : []; blkOrder = ["ticket", "sayw", "panel"].every(function (k) { return o.indexOf(k) >= 0; }) && o.length === 3 ? o : ["ticket", "sayw", "panel"]; applyOrder(); })();
-    setSay(s.sayOn !== 0);
+    setSay(s.sayOn !== 0); setSecOn(true); setPack(s.pack === 0 ? "free" : s.pack);
     txView = s.view === "private" ? "private" : "public";
     var spv = typeof s.txSp === "string" ? s.txSp : s.txSplit ? "ns" : "";
     txSp = { nm: spv.indexOf("n") >= 0, sy: spv.indexOf("s") >= 0, sec: spv.indexOf("t") >= 0 };
@@ -1247,6 +1259,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     Array.prototype.forEach.call(panel.children, function (sec) {
       var h = sec.querySelector(".sec-h"), b = sec.querySelector(".addn");
       if (!h || !b || sec.offsetParent === null) return;
+      if (card.hasAttribute("data-notitle")) { b.style.left = ""; return; }
       var rg = document.createRange(); rg.selectNodeContents(h);
       var tr = rg.getBoundingClientRect(), sr = sec.getBoundingClientRect();
       var left = h.textContent ? (tr.right - sr.left) / sc + 14 : 26;
@@ -1284,7 +1297,17 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     document.addEventListener("pointercancel", up);
   }
   applyOrder();
+  var masoRo = null;
+  function masonry() {
+    var np = card.getAttribute("data-pack") !== "pack";
+    Array.prototype.forEach.call(panel.children, function (k) {
+      if (np) { k.style.gridRowEnd = ""; return; }
+      k.style.gridRowEnd = "span " + (Math.ceil(k.offsetHeight) + 18);
+      if (masoRo && !k._mo) { k._mo = 1; masoRo.observe(k); }
+    });
+  }
   function layout() {
+    masonry();
     buildDecor();
     placeAdd();
     var st = ticket.querySelector(".tstub");
@@ -1709,6 +1732,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   loadState();
   layout();
   var roRaf = 0;
+  if (window.ResizeObserver) { var mRaf = 0; masoRo = new ResizeObserver(function () { if (mRaf) return; mRaf = requestAnimationFrame(function () { mRaf = 0; layout(); }); }); masonry(); }
   if (window.ResizeObserver) new ResizeObserver(function () {
     if (roRaf) return;
     roRaf = requestAnimationFrame(function () { roRaf = 0; layout(); });
